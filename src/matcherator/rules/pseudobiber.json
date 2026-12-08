@@ -373,27 +373,462 @@
 
   "f_12_proverb_do": {
     "description": "Pro-verb *do*",
-    "comment": "*do* used to substitute for some other lexical verb. See Biber et al., 5.4.3.2.",
+    "comment": "*do* used to substitute for some other lexical verb, either as a transitive pro-verb with a pro-form object (*do it*, *do that*, *do so*, *do the same*, *what did he do?*) or as an intransitive stranded pro-verb (*He does!*, *didn't I?*, *so do I*, *faster than I do*). Excludes auxiliary *do*, lexical *do* with a non-pro-form direct object (*does the job*, *do me a favor*), phrasal verbs (*do without*, *do away with*), *have to do with*, *make do*, intransitive *do* meaning 'fare/perform' (*doing well*, *how are you doing?*), and adjectival or lexical passive *done* (*I am done*, *work will be done*). See Biber et al., 5.4.3.2.",
     "examples": [
       "The cat did it.",
       "I did it.",
       "He does!",
-      "I helped you, didn't I?"
+      "I helped you, didn't I?",
+      "I wouldn't do that.",
+      "She asked me to leave, so I did so.",
+      "You can do the same.",
+      "What did he do?",
+      "He did something wrong.",
+      "I could not do this without you.",
+      "Yes, I do.",
+      "No, I don't.",
+      "She likes jazz, and so do I.",
+      "He runs faster than I do.",
+      "They found that abstract words tended to appear in a broader variety of contexts than did concrete words.",
+      "He said he would call, and he did.",
+      "We talk about it as we always do.",
+      "This is usually done using a computer.",
+      "What needs to be done?",
+      "Many of you did as well."
     ],
     "counterexamples": [
       "I do not know.",
-      "Why do we need it?"
-    ],
-    "failed_counterexamples": [
+      "Why do we need it?",
+      "I do want to go.",
       "It does the job.",
-      "Do me a favor."
+      "Do me a favor.",
+      "We need to do more research.",
+      "I did my homework.",
+      "She did her best.",
+      "It has nothing to do with me.",
+      "What does that have to do with it?",
+      "We will have to make do.",
+      "She is doing well.",
+      "How are you doing?",
+      "They did poorly in the first quarter.",
+      "We can do without it.",
+      "They did away with the old rule.",
+      "She did up her hair.",
+      "I am done with this.",
+      "Are you done yet?",
+      "The steak is well done.",
+      "It was well done.",
+      "I am ready for this to be done with.",
+      "All work will be done by machines.",
+      "He works faster than she did the job.",
+      "I wonder how he will do."
     ],
     "subrules": {
-      "matcher": {
+      "all": {
         "type": "Matcher",
+        "derived": true,
+        "description": "All non-auxiliary verbal *do*",
         "rules": [[
-          {"LEMMA": "do", "DEP": {"NOT_IN": ["aux"]}}
+          {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
         ]]
+      },
+      "proform_object": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "*do* with a pro-form direct object or *so*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "obj",
+              "RIGHT_ATTRS": {
+                "DEP": "dobj",
+                "LOWER": {"IN": ["it", "this", "that", "what", "which", "whatever",
+                                 "something", "anything", "nothing", "everything",
+                                 "all", "both", "same"]}
+              }
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "so",
+              "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": "so"}
+            }
+          ]
+        ]
+      },
+      "lexical_dobj": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Lexical *do* with a non-pro-form direct object",
+        "rules": [[
+          {
+            "RIGHT_ID": "do",
+            "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "obj",
+            "RIGHT_ATTRS": {
+              "DEP": "dobj",
+              "LOWER": {"NOT_IN": ["it", "this", "that", "what", "which", "whatever",
+                                   "something", "anything", "nothing", "everything",
+                                   "all", "both", "same"]}
+            }
+          }
+        ]]
+      },
+      "comparative_inversion": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Comparative inversion after *than*/*as* whose subject is misparsed as dobj",
+        "rules": [[
+          {
+            "RIGHT_ID": "do",
+            "RIGHT_ATTRS": {"LEMMA": "do", "TAG": {"IN": ["VBP", "VBZ", "VBD"]}, "DEP": {"NOT_IN": ["aux"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "mark",
+            "RIGHT_ATTRS": {"DEP": "mark", "LOWER": {"IN": ["than", "as"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "obj",
+            "RIGHT_ATTRS": {"DEP": "dobj"}
+          }
+        ]]
+      },
+      "has_nsubj": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "*do* with an explicit nsubj child",
+        "rules": [[
+          {
+            "RIGHT_ID": "do",
+            "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "subj",
+            "RIGHT_ATTRS": {"DEP": "nsubj"}
+          }
+        ]]
+      },
+      "phrasal": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Phrasal verbs *do up*, *do over*, *do away with*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "prt",
+              "RIGHT_ATTRS": {"DEP": "prt"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ".",
+              "RIGHT_ID": "away",
+              "RIGHT_ATTRS": {"LOWER": "away", "DEP": {"IN": ["advmod", "prt"]}}
+            }
+          ]
+        ]
+      },
+      "do_without": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Phrasal verb *do without*",
+        "rules": [[
+          {
+            "RIGHT_ID": "do",
+            "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "without",
+            "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "without"}
+          }
+        ]]
+      },
+      "to_do_with": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Idiom *have (X) to do with* / *(nothing/a lot) to do with*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VB"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": "<",
+              "RIGHT_ID": "have",
+              "RIGHT_ATTRS": {"LEMMA": {"IN": ["have", "get"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "to",
+              "RIGHT_ATTRS": {"DEP": "aux", "LOWER": "to"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "with",
+              "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "with"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VB", "DEP": {"IN": ["relcl", "acl"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "to",
+              "RIGHT_ATTRS": {"DEP": "aux", "LOWER": "to"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "with",
+              "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "with"}
+            }
+          ]
+        ]
+      },
+      "fare": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Intransitive *do* meaning 'fare/perform' (*doing well*, *how are you doing?*)",
+        "rules": [[
+          {
+            "RIGHT_ID": "do",
+            "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+          },
+          {
+            "LEFT_ID": "do",
+            "REL_OP": ">",
+            "RIGHT_ID": "adv",
+            "RIGHT_ATTRS": {
+              "DEP": "advmod",
+              "LOWER": {"IN": ["well", "better", "best", "poorly", "badly", "worse",
+                               "fine", "great", "okay", "ok", "alright", "how"]}
+            }
+          }
+        ]]
+      },
+      "fare_exceptions": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Non-fare uses matching `fare`: *do ... as well* and *how to do*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "POS": {"IN": ["VERB", "AUX"]}, "DEP": {"NOT_IN": ["aux"]}}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "well",
+              "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": "well"}
+            },
+            {
+              "LEFT_ID": "well",
+              "REL_OP": ">",
+              "RIGHT_ID": "as",
+              "RIGHT_ATTRS": {"LOWER": "as"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VB"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "how",
+              "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": "how"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "to",
+              "RIGHT_ATTRS": {"DEP": "aux", "LOWER": "to"}
+            }
+          ]
+        ]
+      },
+      "passive_or_adj_done": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Adjectival or passive *done*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN", "DEP": {"IN": ["acomp", "amod", "acl"]}}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "with",
+              "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "with"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "pass",
+              "RIGHT_ATTRS": {"DEP": {"IN": ["auxpass", "nsubjpass"]}}
+            }
+          ]
+        ]
+      },
+      "passive_proform_done": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Passive pro-verb *done* (*this is done*, *as has been done*, *what needs to be done*)",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "subj",
+              "RIGHT_ATTRS": {
+                "DEP": "nsubjpass",
+                "LOWER": {"IN": ["it", "this", "that", "what", "which", "whatever",
+                                 "something", "anything", "nothing", "everything",
+                                 "all", "both", "same"]}
+              }
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "pass",
+              "RIGHT_ATTRS": {"DEP": "auxpass"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "as",
+              "RIGHT_ATTRS": {"DEP": "mark", "LOWER": "as"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN", "DEP": "xcomp"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "pass",
+              "RIGHT_ATTRS": {"DEP": "auxpass"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": "<",
+              "RIGHT_ID": "head",
+              "RIGHT_ATTRS": {"POS": "VERB"}
+            },
+            {
+              "LEFT_ID": "head",
+              "REL_OP": ">",
+              "RIGHT_ID": "subj",
+              "RIGHT_ATTRS": {
+                "DEP": "nsubj",
+                "LOWER": {"IN": ["it", "this", "that", "what", "which", "whatever",
+                                 "something", "anything", "nothing", "everything",
+                                 "all", "both", "same"]}
+              }
+            }
+          ]
+        ]
+      },
+      "well_or_with_done": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Adjectival *well done* or *done with*",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "well",
+              "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": "well"}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "do",
+              "RIGHT_ATTRS": {"LEMMA": "do", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "do",
+              "REL_OP": ">",
+              "RIGHT_ID": "with",
+              "RIGHT_ATTRS": {"DEP": "prep", "LOWER": "with"}
+            }
+          ]
+        ]
       }
     }
   },

@@ -209,6 +209,54 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_proverb_do(self, matches):
+        """Produce f_12_proverb_do by subtracting excluded uses from all *do*.
+
+        The ``all`` subrule matches every non-auxiliary verbal *do*. Derived
+        subrules match non-pro-verb classes (lexical direct objects, phrasal
+        verbs, "have to do with", intransitive "fare/perform" uses, and
+        adjectival/lexical passive *done*) along with narrow exceptions to
+        those exclusions, combined by set arithmetic on the *do* token index.
+
+        """
+
+        def tok_ids(subrule):
+            return {m[0] for m in matches[f"f_12_proverb_do:{subrule}"]}
+
+        # *do* with a pro-form object ("do this", "do so") is transitive, so
+        # intransitive-only exclusions (do_without, fare) should not drop it
+        # (e.g. "do this without you", "how do they do so?").
+        proform_obj = tok_ids("proform_object")
+
+        # Rescue comparative inversions whose inverted subject spaCy misparses
+        # as a dobj ("than did concrete words") from lexical_dobj. Subtracting
+        # has_nsubj keeps clauses with a real subject ("than she did the job")
+        # excluded, since their dobj is genuinely lexical.
+        comp_inv = tok_ids("comparative_inversion") - tok_ids("has_nsubj")
+
+        # Rescue passive pro-verb *done* ("This is usually done...", "What
+        # needs to be done?") from passive_or_adj_done. Subtracting
+        # well_or_with_done keeps adjectival idioms that happen to have a
+        # pro-form subject ("It was well done", "for this to be done with")
+        # excluded.
+        passive_proform = tok_ids("passive_proform_done") - tok_ids("well_or_with_done")
+
+        excluded = (
+            (tok_ids("lexical_dobj") - comp_inv)
+            | tok_ids("phrasal")
+            | tok_ids("to_do_with")
+            | (tok_ids("do_without") - proform_obj)
+            | (tok_ids("fare") - proform_obj - tok_ids("fare_exceptions"))
+            | (tok_ids("passive_or_adj_done") - passive_proform)
+        )
+
+        matches["f_12_proverb_do"] = [
+            m for m in matches["f_12_proverb_do:all"]
+            if m[0] not in excluded
+        ]
+
+        return matches
+
     def _filter_wh_question(self, matches):
         """Produce f_13_wh_question.
 
@@ -345,6 +393,7 @@ class BiberMatcherator(Matcherator):
         matches = self._filter_other_nouns(matches)
         matches = self._filter_split_infinitive(matches)
         matches = self._filter_split_auxiliary(doc, matches)
+        matches = self._filter_proverb_do(matches)
         matches = self._filter_wh_question(matches)
         matches = self._filter_pied_piping(matches)
         matches = self._filter_sentence_relatives(doc, matches)

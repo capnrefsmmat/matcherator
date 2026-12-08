@@ -127,17 +127,21 @@
 :f_12_proverb_do:
    Pro-verb *do*
 
-   *do* used to substitute for some other lexical verb. See Biber et al., 5.4.3.2.
+   *do* used to substitute for some other lexical verb, either as a transitive pro-verb with a pro-form object (*do it*, *do that*, *do so*, *do the same*, *what did he do?*) or as an intransitive stranded pro-verb (*He does!*, *didn't I?*, *so do I*, *faster than I do*). Excludes auxiliary *do*, lexical *do* with a non-pro-form direct object (*does the job*, *do me a favor*), phrasal verbs (*do without*, *do away with*), *have to do with*, *make do*, intransitive *do* meaning 'fare/perform' (*doing well*, *how are you doing?*), and adjectival or lexical passive *done* (*I am done*, *work will be done*). See Biber et al., 5.4.3.2.
 
    * The cat did it.
    * I did it.
    * He does!
    * I helped you, didn't I?
+   * I wouldn't do that.
 
    Counterexamples:
 
    * I do not know.
    * Why do we need it?
+   * I do want to go.
+   * It does the job.
+   * Do me a favor.
 
 :f_13_wh_question:
    Direct *wh-* questions
