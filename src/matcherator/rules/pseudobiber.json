@@ -173,25 +173,67 @@
 
   "f_05_time_adverbials": {
     "description": "Time adverbials (e.g., *early*, *instantly*, *soon*)",
+    "comment": "Adverbial forms that refer to time and temporal context. Based on Quirk et al. (1985, §8.53) and Biber (1988). *before* and *since* are included only with adverbial dependencies (``advmod``), excluding prepositional (``prep``) and subordinating (``mark``) uses. *today*, *tomorrow*, *tonight*, and *yesterday* are usually tagged as nouns by spaCy, so they are matched when their dependency is adverbial (``npadvmod``, ``advmod``) rather than nominal (*Today is Monday*, *plan for tomorrow*). *then*, *first*, *next*, *last*, and *finally* remain excluded because dependency parsing cannot reliably separate their temporal uses from logical or enumerative ones.",
     "examples": [
       "I will leave momentarily.",
       "Previously, we saw an example.",
-      "Moreover, music engages multiple neural systems simultaneously—including those mediating perception, cognition, memory and emotion—thereby enabling investigation of how pathological disruption of distributed neural networks manifests in alterations of affective behaviour."
+      "Moreover, music engages multiple neural systems simultaneously—including those mediating perception, cognition, memory and emotion—thereby enabling investigation of how pathological disruption of distributed neural networks manifests in alterations of affective behaviour.",
+      "I saw him yesterday.",
+      "The meeting starts tomorrow at eight o'clock.",
+      "Does he want us to be here early tonight?",
+      "We are launching the product today.",
+      "She went there again afterwards.",
+      "We left shortly afterward.",
+      "I'll see you soon.",
+      "We should have dinner sometime.",
+      "Let's meet sometime next week.",
+      "I have seen that movie before.",
+      "A fuller investigation has since proved that he was innocent.",
+      "He left in 2010 and hasn't been seen since."
+    ],
+    "counterexamples": [
+      "Today is a good day.",
+      "Yesterday was rainy.",
+      "Tomorrow's meeting has been canceled.",
+      "The events of yesterday are still unclear.",
+      "We must plan for tomorrow.",
+      "I left the factory before the strike.",
+      "Call me before you leave.",
+      "I have lived here since 2010.",
+      "Since it was raining, we stayed inside.",
+      "Once you finish, let me know.",
+      "She caught an early train.",
+      "He was a sometime professor of history."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
-        "rules": [[
-          {"TAG": {"IN": ["RB", "RBR", "RBS", "RP"]},
-           "LOWER": {"IN": [
-             "again", "earlier", "early", "eventually", "formerly", "immediately",
-             "initially", "instantly", "late", "lately", "later", "momentarily",
-             "now", "nowadays", "once", "originally", "presently", "previously",
-             "recently", "shortly", "simultaneously", "subsequently", "today",
-             "to-day", "tomorrow", "to-morrow", "tonight", "to-night", "yesterday"
-           ]}
-          }
-        ]]
+        "rules": [
+          [
+            {"TAG": {"IN": ["RB", "RBR", "RBS", "RP"]},
+             "DEP": {"NOT_IN": ["prep", "mark"]},
+             "LOWER": {"IN": [
+               "afterward", "afterwards", "again", "before", "earlier", "early",
+               "eventually", "formerly", "immediately", "initially", "instantly",
+               "late", "lately", "later", "momentarily", "now", "nowadays", "once",
+               "originally", "presently", "previously", "recently", "shortly",
+               "simultaneously", "since", "sometime", "soon", "subsequently",
+               "today", "to-day", "tomorrow", "to-morrow", "tonight", "to-night",
+               "yesterday"
+             ]}
+            }
+          ],
+          [
+            {"TAG": "IN",
+             "DEP": "advmod",
+             "LOWER": {"IN": ["before", "since"]}}
+          ],
+          [
+            {"LOWER": {"IN": ["today", "to-day", "tomorrow", "to-morrow",
+                              "tonight", "to-night", "yesterday"]},
+             "DEP": {"IN": ["npadvmod", "advmod"]}}
+          ]
+        ]
       }
     }
   },

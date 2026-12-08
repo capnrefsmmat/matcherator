@@ -45,11 +45,21 @@
 :f_05_time_adverbials:
    Time adverbials (e.g., *early*, *instantly*, *soon*)
 
+   Adverbial forms that refer to time and temporal context. Based on Quirk et al. (1985, §8.53) and Biber (1988). *before* and *since* are included only with adverbial dependencies (``advmod``), excluding prepositional (``prep``) and subordinating (``mark``) uses. *today*, *tomorrow*, *tonight*, and *yesterday* are usually tagged as nouns by spaCy, so they are matched when their dependency is adverbial (``npadvmod``, ``advmod``) rather than nominal (*Today is Monday*, *plan for tomorrow*). *then*, *first*, *next*, *last*, and *finally* remain excluded because dependency parsing cannot reliably separate their temporal uses from logical or enumerative ones.
 
    * I will leave momentarily.
    * Previously, we saw an example.
    * Moreover, music engages multiple neural systems simultaneously—including those mediating perception, cognition, memory and emotion—thereby enabling investigation of how pathological disruption of distributed neural networks manifests in alterations of affective behaviour.
+   * I saw him yesterday.
+   * The meeting starts tomorrow at eight o'clock.
 
+   Counterexamples:
+
+   * Today is a good day.
+   * Yesterday was rainy.
+   * Tomorrow's meeting has been canceled.
+   * The events of yesterday are still unclear.
+   * We must plan for tomorrow.
 
 :f_06_first_person_pronouns:
    First-person pronouns
