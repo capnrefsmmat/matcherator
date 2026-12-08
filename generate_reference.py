@@ -9,6 +9,8 @@ import importlib.resources
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate reST reference documentation of rules.")
     parser.add_argument("ruleset", help="Name of ruleset to generate (e.g., pseudobiber.json)")
+    parser.add_argument("--max-examples", type=int, default=5,
+                        help="Maximum number of examples and counterexamples to include per rule (default: 5)")
 
     args = parser.parse_args()
 
@@ -31,8 +33,8 @@ if __name__ == "__main__":
         "features": [{"name": name,
                       "description": r.get("description", ""),
                       "comment": r.get("comment", ""),
-                      "examples": r.get("examples", []),
-                      "counterexamples": r.get("counterexamples", [])}
+                      "examples": r.get("examples", [])[:args.max_examples],
+                      "counterexamples": r.get("counterexamples", [])[:args.max_examples]}
                      for name, r in rules.items()]
     }
     print(template.render(variables))

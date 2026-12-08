@@ -41,9 +41,6 @@
    * They visited the south of France.
    * The wind blew from the east.
    * She lives in West Virginia.
-   * Captain West, this is Lieutenant Smith.
-   * The North Pole is cold.
-   * The north side of the building gets little sun.
 
 :f_05_time_adverbials:
    Time adverbials (e.g., *early*, *instantly*, *soon*)
@@ -142,16 +139,6 @@
    * Yes, but who cares?
    * What's happening?
    * Who are you talking about?
-   * So who is it for?
-   * Who borrowed my widget?
-   * Who has borrowed my widget?
-   * Which widget should I use?
-   * Why did you do that?
-   * Why don't we call the game off?
-   * How long is the wait?
-   * What secrets did he want to take to his grave?
-   * What do you mean?
-   * "What do you mean?", Roger asked.
 
    Counterexamples:
 
@@ -232,7 +219,6 @@
    * Workers, being closest to the actual work processes, often possess valuable insights into where error precursors exist and where system vulnerabilities are most likely to manifest.
    * She's irreplaceable.
    * It was nice to just be at home.
-   * It's not long.
 
    Counterexamples:
 
@@ -268,9 +254,6 @@
    * I'm sorry that you're sick.
    * It seems likely that you're nice.
    * It's nice that people say it to you unprompted.
-   * It is plausible that aberrant prediction error processing could result in sustained relief.
-   * You are undoubtedly right that this is a matching sentence.
-   * I'm afraid that it's a bad idea.
 
 
 :f_23_wh_clause:
@@ -283,14 +266,6 @@
    * They investigated which unpleasant chemical was responsible.
    * I believed in what he told me.
    * She was asking what happened.
-   * She was asking me what happened.
-   * We discussed how the agency operates.
-   * Can you confirm which flight we're taking?
-   * Can you confirm where the flight departs?
-   * Show me how this works.
-   * I was thinking about what happened.
-   * I listened to what you said.
-   * I don't know what to do about it.
 
    Counterexamples:
 
@@ -299,13 +274,6 @@
    * What's happening?
    * We had a discussion about how the agency operates.
    * I believed a little of what he told me.
-   * She is the person who confirmed our flight.
-   * They knew I was affected by Hurricane Andrew, which struck Florida in 1992.
-   * The flight departs when the pilots are ready.
-   * I had doubts about what happened.
-   * What happened was a surprise to everyone.
-   * I was not sure about how to do it.
-   * I was curious how to do it.
 
 :f_24_infinitives:
    Infinitives
@@ -318,22 +286,19 @@
 :f_25_present_participle:
    Present participial adverbial clauses
 
-   Syntactically detached clauses only, to match Biber's definition
+   Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.
 
    * Stuffing his mouth with cookies, Joe ran out the door.
    * Joe ran out the door, stuffing his mouth with cookies.
    * Realizing they were completely lost, the hikers finally stopped to check their compass.
    * Hoping to avoid the rush hour traffic, we left the city long before dawn.
    * Turning the blind corner, the cyclist suddenly collided with a pedestrian.
-   * The ancient water pipes finally burst during the sudden freeze, flooding the entire basement in a matter of minutes.
-   * The exhausted marathon runner collapsed just past the finish line, gasping for air and clutching his side.
-   * Practicing for just twenty minutes a day, you can master the basic chords on a guitar within a single month.
 
 
 :f_26_past_participle:
    Past participial adverbial clauses
 
-   Syntacticaly detached clauses only, to match Biber's definition
+   Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.
 
    * Built in a single week, the house would stand for fifty years.
    * Stored in a cool, dry place, these heirloom seeds can remain viable for up to five years.
@@ -405,6 +370,8 @@
    * The man who Sally likes is here.
    * Tom asked the man who went to the store.
    * The dog that saw me was big.
+   * Bob likes fried mangoes, which is the most disgusting thing I've ever heard of.
+   * They canceled the meeting at the last minute, which was annoying.
 
 :f_32_wh_obj:
    *wh-* relative clauses on object position
@@ -430,10 +397,6 @@
    * We felt that we needed a financial base on which to work.
    * He is a linguist articles by whom the editors always reject.
    * The executive to whom I addressed the complaint has recently resigned.
-   * The crumbling stone bridge under which the river flows is scheduled for demolition.
-   * The ancient artifact, the exact origins of which remain a subject of fierce debate among historians, is kept in a climate-controlled vault.
-   * This is the report, to the findings of which they referred.
-   * There are many more people like those in whom you are interested.
 
    Counterexamples:
 
@@ -459,19 +422,6 @@
    * None of our variables have a VIF of greater than 2.5, which means that we do not need to be concerned about multicollinearity.
    * He walks for an hour each morning, which would bore me.
    * The plane may be several hours late, in which case there's no point in our waiting.
-   * The model failed to converge, which suggests the priors are too vague.
-   * The p-value was 0.03, which indicates a statistically significant difference.
-   * She quit her job last week, which surprised everyone.
-   * He forgot to save the file, which is why we lost the data.
-   * They canceled the meeting at the last minute, which was annoying.
-   * The coefficients are all positive, which is consistent with our hypothesis.
-   * The kids cleaned their rooms without being asked, which never happens.
-   * He promised to call, which he never did.
-   * She told me to apologize, which I refused to do.
-   * If he resigns, which seems likely, we will need a new chair.
-   * We don't get up in time to say goodbye to the band, which sucks, but when we get home, we pass out.
-   * My mom lent me the car for the weekend, which was awesome.
-   * I have three dogs, which gets me out walking every single morning.
 
    Counterexamples:
 
@@ -480,21 +430,6 @@
    * The report---which ran to 300 pages---was largely ignored.
    * The algorithm, which was first proposed in 1975, is still widely used.
    * One of the latest models, which includes a rifled barrel, is said to be very accurate.
-   * I bought a new car, which runs poorly.
-   * He lives in Pittsburgh, which is in western Pennsylvania.
-   * We fit a random forest model, which achieved an accuracy of 92%.
-   * The results are shown in Figure 3, which plots the residuals against the fitted values.
-   * The team analyzed tweets, which are limited to 280 characters.
-   * She plays the cello, which she started learning at age five.
-   * We had dinner at The Buffet, which was also excellent.
-   * I bought white slingbacks for 35 bucks, which weren't bad.
-   * Saudi Arabia will not reverse that decision, which he said was a result of the Council's failure.
-   * We compared three methods, each of which has its own drawbacks.
-   * We tested several models, none of which converged.
-   * His transfer ends his two-year stay with Manchester City, during which time he became a tabloid star.
-   * The book which I read last week was excellent.
-   * OK, boys, which of you gets the privilege?
-   * I don't know which to choose.
 
 :f_35_because:
    Causative adverbial subordinator (*because*)
@@ -547,8 +482,6 @@
    * Because I was hungry, I ate.
    * If it rains, we stay inside.
    * Although it rained, we played.
-   * It was a good game, though it was rainy.
-   * Furthermore, whilst the cognitive avoidance hypothesis represents a plausible mechanistic explanation, alternative accounts merit consideration.
 
 :f_39_prepositions:
    Total prepositional phrases
@@ -582,7 +515,6 @@
    * The horse is very big.
    * The horse seems big.
    * That's right.
-   * It must be terrible.
 
    Counterexamples:
 
@@ -755,16 +687,6 @@
    * You shouldn't be involved.
    * They'll do it.
    * You could've done it.
-   * It's a good idea.
-   * She's a great teacher.
-   * They're going to do it.
-   * I can’t do it.
-   * They won’t do it.
-   * You shouldn’t be involved.
-   * They’ll do it.
-   * It’s a good idea.
-   * She’s a great teacher.
-   * They’re going to do it.
 
    Counterexamples:
 
@@ -785,15 +707,6 @@
    * He alleges a small problem occurred.
    * The reporter reported the election was over.
    * He admitted he had made a catastrophic mistake.
-   * I believe he was arrested.
-   * She thought the election was stolen.
-   * I said it was a bad idea.
-   * I think she attacked me.
-   * I think she was the one who attacked me.
-   * I think there are two ways Apple could go.
-   * He said there might be some antique pieces.
-   * I didn't know there was a lake.
-   * A government spokesman denied there were talks with the rebels.
 
    Counterexamples:
 
@@ -802,27 +715,6 @@
    * He alleges that a small problem occurred.
    * The rationale helps ensure that workers understand what they should do.
    * He admitted that he had made a catastrophic mistake.
-   * I said whether you should do it.
-   * She asked if he was coming.
-   * This approach allows us to isolate the effect of bottom-up mechanisms.
-   * Our experimental design allowed us to record the brain's response to each individual stimulus
-   * Furthermore, we recorded event-related potentials (ERPs) simultaneously with BOLD fMRI signals, allowing us to relate the scalp topography of the vMMN to its neuroanatomical origins.
-   * He explained which method they used.
-   * I know whether you did it.
-   * She asked what time it was.
-   * "It's a good idea," he said.
-   * She said, "It's a good idea."
-   * They asked me if I drank beer; I said yeah.
-   * I asked, "How did you find it?"
-   * He was right, I think.
-   * I found the door unlocked.
-   * She returned home from school and found her mother gone.
-   * When she didn't return, Mr. Jones reported her missing to police.
-   * Dad came home and asked me what I was watching.
-   * She explained to me what happened to her husband.
-   * We owe it to the families to find out what happened.
-   * I asked a film critic how often she sees movies she finds demeaning.
-   * I was sure I understood what nourished his soul.
 
 :f_61_stranded_preposition:
    Prepositions stranded at the end of a sentence or clause
@@ -845,10 +737,14 @@
    * He wants to definitively show the result.
    * I aim to boldly go where no man has gone before.
    * I aim to boldly and rapidly go where no man has gone before.
+   * I want to really be understood.
 
    Counterexamples:
 
    * He wants to show the result.
+   * She seems to have left.
+   * It ought to have been finished.
+   * I want to be really understood.
 
 :f_63_split_auxiliary:
    Split auxiliaries
@@ -860,8 +756,6 @@
    * I have already written the example.
    * The result cannot always be anticipated.
    * I would actually drive.
-   * I can't ever imagine arguing with Jill.
-   * They have not yet developed cancer.
 
    Counterexamples:
 
