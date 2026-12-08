@@ -26,16 +26,13 @@
 :f_04_place_adverbials:
    Place adverbials (e.g., *above*, *beside*, *outdoors*)
 
-   Compass directions are usually tagged as adverbs when used adverbially, but spaCy sometimes tags them as nouns or adjectives (*She flew west*). We also count them when their dependency is adverbial, except for proper nouns (*Captain West*).
+   Adverbial forms that refer to physical place. Based on Quirk et al. (1985, §8.41) and Biber (1988). Words that also function as prepositions are restricted to adverbial/particle dependencies (``advmod``, ``prt``) so prepositional phrases (``prep``) and numeric approximators (``quantmod``) are excluded. High-frequency phrasal-verb particles (*in*, *on*, *out*, *up*, *down*, *off*, *over*) and mostly temporal/degree adverbs (*about*, *after*, *before*, *right*) remain excluded because dependency parsing cannot separate their spatial uses from idiomatic or non-spatial ones. Compass directions are also counted when their dependency is adverbial, except for proper nouns (*Captain West*).
 
    * Far downstream, you can find the delta.
    * I haven't found any good restaurants locally.
    * She flew west at high speed.
    * We drove south for an hour.
    * The village lies ten miles north of the city.
-   * The birds migrate south every winter.
-   * From Los Angeles, drive north to the town of Lancaster.
-   * The train depot sits vacant just west of downtown.
 
    Counterexamples:
 

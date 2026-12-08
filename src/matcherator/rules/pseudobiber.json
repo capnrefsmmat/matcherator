@@ -50,7 +50,7 @@
 
   "f_04_place_adverbials": {
     "description": "Place adverbials (e.g., *above*, *beside*, *outdoors*)",
-    "comment": "Compass directions are usually tagged as adverbs when used adverbially, but spaCy sometimes tags them as nouns or adjectives (*She flew west*). We also count them when their dependency is adverbial, except for proper nouns (*Captain West*).",
+    "comment": "Adverbial forms that refer to physical place. Based on Quirk et al. (1985, §8.41) and Biber (1988). Words that also function as prepositions are restricted to adverbial/particle dependencies (``advmod``, ``prt``) so prepositional phrases (``prep``) and numeric approximators (``quantmod``) are excluded. High-frequency phrasal-verb particles (*in*, *on*, *out*, *up*, *down*, *off*, *over*) and mostly temporal/degree adverbs (*about*, *after*, *before*, *right*) remain excluded because dependency parsing cannot separate their spatial uses from idiomatic or non-spatial ones. Compass directions are also counted when their dependency is adverbial, except for proper nouns (*Captain West*).",
     "examples": [
       "Far downstream, you can find the delta.",
       "I haven't found any good restaurants locally.",
@@ -59,7 +59,34 @@
       "The village lies ten miles north of the city.",
       "The birds migrate south every winter.",
       "From Los Angeles, drive north to the town of Lancaster.",
-      "The train depot sits vacant just west of downtown."
+      "The train depot sits vacant just west of downtown.",
+      "All passengers went aboard.",
+      "The birds circled above.",
+      "The bridge runs across.",
+      "The boat pulled alongside.",
+      "She looked around.",
+      "Don't leave anyone behind.",
+      "See the table below.",
+      "The water rushed beneath.",
+      "Come inside immediately.",
+      "The storm drew near.",
+      "He stood nearby.",
+      "Let's go outside.",
+      "The paint was peeling underneath.",
+      "I searched everywhere, but I couldn't find it anywhere.",
+      "Look elsewhere for the answer.",
+      "The kite soared aloft.",
+      "Clouds gathered overhead.",
+      "We sailed offshore at dawn.",
+      "He stepped sideways to avoid the puddle.",
+      "They traveled westward across the plains.",
+      "The stairs lead upward.",
+      "Put the book aside.",
+      "There is nothing beyond.",
+      "She walked past without looking.",
+      "He turned round to face her.",
+      "The ship went under.",
+      "The house is painted white throughout."
     ],
     "counterexamples": [
       "Rain is expected in the west.",
@@ -69,7 +96,30 @@
       "She lives in West Virginia.",
       "Captain West, this is Lieutenant Smith.",
       "The North Pole is cold.",
-      "The north side of the building gets little sun."
+      "The north side of the building gets little sun.",
+      "We climbed aboard the ship.",
+      "The painting hangs above the fireplace.",
+      "She walked across the street.",
+      "The car parked alongside the curb.",
+      "They gathered around the table.",
+      "The dog hid behind the couch.",
+      "Temperatures dropped below freezing.",
+      "The treasure lies beneath the sea.",
+      "He sat beside his friend.",
+      "The keys are inside the drawer.",
+      "They live near the station.",
+      "The cat waited outside the door.",
+      "The shoes are underneath the bed.",
+      "This is beyond my understanding.",
+      "He walked past the store.",
+      "She sat opposite the window.",
+      "They bought a round table.",
+      "The cat is under the bed.",
+      "Finish the report within an hour.",
+      "It rained throughout the week.",
+      "Offshore wind farms are expanding rapidly.",
+      "The overhead projector is broken.",
+      "The building is just around the corner."
     ],
     "subrules": {
       "matcher": {
@@ -77,24 +127,38 @@
         "rules": [
           [
             {"TAG": {"IN": ["RB", "RBR", "RBS", "RP"]},
+             "DEP": {"NOT_IN": ["prep", "quantmod"]},
              "LOWER": {"IN": [
-               "aboard", "above", "abroad", "across", "ahead", "alongside",
-               "around", "ashore", "astern", "away", "behind", "below", "beneath",
-               "beside", "downhill", "downstairs", "downstream", "east", "far",
-               "hereabouts", "indoors", "inland", "inshore", "inside", "locally",
-               "near", "nearby", "north", "nowhere", "outdoors", "outside",
-               "overboard", "overland", "overseas", "south", "underfoot",
-               "underground", "underneath", "uphill", "upstairs", "upstream",
-               "west"
+               "aboard", "above", "abroad", "across", "ahead", "aloft",
+               "alongside", "anywhere", "around", "ashore", "aside", "astern",
+               "away", "backward", "backwards", "behind", "below", "beneath",
+               "beside", "beyond", "downhill", "downstairs", "downstream",
+               "downward", "downwards", "downwind", "east", "eastward",
+               "eastwards", "elsewhere", "everywhere", "far", "forward",
+               "forwards", "hereabouts", "homeward", "homewards",
+               "indoors", "inland", "inshore", "inside", "inward", "inwards",
+               "landward", "landwards", "leeward", "leewards", "locally",
+               "near", "nearby", "north", "northward", "northwards", "nowhere",
+               "offshore", "onward", "onwards", "opposite", "outdoors",
+               "outside", "outward", "outwards", "overboard", "overhead",
+               "overland", "overseas", "past", "round", "seaward", "seawards",
+               "sideways", "skyward", "skywards", "somewhere", "south",
+               "southward", "southwards", "thereabouts", "throughout",
+               "under", "underfoot", "underground", "underneath", "uphill",
+               "upstairs", "upstream", "upward", "upwards", "west", "westward",
+               "westwards", "windward", "windwards", "within"
              ]}
             }
           ],
           [
             {"TAG": "IN",
+             "DEP": {"IN": ["advmod", "prt"]},
              "LOWER": {"IN": [
-               "aboard", "above", "abroad", "across", "alongside", "around",
-               "behind", "below", "beneath", "beside", "inside", "near", "nearby",
-               "outside", "underneath"]}
+               "aboard", "above", "across", "alongside", "around",
+               "behind", "below", "beneath", "beside", "beyond",
+               "inside", "near", "nearby", "outside", "past",
+               "round", "throughout", "under", "underneath", "within"
+             ]}
             }
           ],
           [
