@@ -480,5 +480,99 @@
         ]]
       }
     }
+  },
+
+  "clause_final_obj_verb": {
+    "description": "Object-extracted wh- or that-clause with a bare clause-final verb",
+    "comment": "Subordinate clauses where a fronted direct object (OSV order) leaves a transitive verb stranded immediately before clause-ending punctuation.",
+    "examples": [
+      "The discovery ratio stays alongside for comparison, and the page header says which documents each part uses.",
+      "That was fine for a first look at what the miner finds.",
+      "Simulation studies routinely compose DGPs whose assumptions nobody checks.",
+      "The checker settles the assumptions of a simulation study; the simulation then measures the finite-sample behaviour that no proof gives.",
+      "The method handles cases that standard tools miss."
+    ],
+    "counterexamples": [
+      "The page header says that each part uses three documents.",
+      "This is the proof that gives the finite-sample behaviour.",
+      "Simulation studies routinely compose DGPs that violate the assumptions.",
+      "He wondered what caused the error.",
+      "The method handles cases that standard tools miss completely.",
+      "This is what researchers call \"the discovery ratio\".",
+      "These variables increase the probability that intended goals are displaced."
+    ],
+    "subrules": {
+      "dependency": {
+        "type": "DependencyMatcher",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "verb",
+              "RIGHT_ATTRS": {
+                "DEP": {"IN": ["relcl", "ccomp", "pcomp", "acl", "advcl"]}
+              }
+            },
+            {
+              "LEFT_ID": "verb",
+              "REL_OP": ">",
+              "RIGHT_ID": "obj",
+              "RIGHT_ATTRS": {
+                "DEP": "dobj"
+              }
+            },
+            {
+              "LEFT_ID": "obj",
+              "REL_OP": "$++",
+              "RIGHT_ID": "subj",
+              "RIGHT_ATTRS": {
+                "DEP": {"IN": ["nsubj", "nsubjpass", "compound"]}
+              }
+            },
+            {
+              "LEFT_ID": "verb",
+              "REL_OP": ".",
+              "RIGHT_ID": "punct",
+              "RIGHT_ATTRS": {
+                "TEXT": {"IN": [".", ",", ";", ":", "!", "?", ")", "]", "—", "--", "–"]}
+              }
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "verb",
+              "RIGHT_ATTRS": {
+                "DEP": "relcl",
+                "POS": "VERB"
+              }
+            },
+            {
+              "LEFT_ID": "verb",
+              "REL_OP": ">",
+              "RIGHT_ID": "that",
+              "RIGHT_ATTRS": {
+                "LOWER": "that",
+                "DEP": "mark"
+              }
+            },
+            {
+              "LEFT_ID": "that",
+              "REL_OP": "$++",
+              "RIGHT_ID": "subj",
+              "RIGHT_ATTRS": {
+                "DEP": "nsubj"
+              }
+            },
+            {
+              "LEFT_ID": "verb",
+              "REL_OP": ".",
+              "RIGHT_ID": "punct",
+              "RIGHT_ATTRS": {
+                "TEXT": {"IN": [".", ",", ";", ":", "!", "?", ")", "]", "—", "--", "–"]}
+              }
+            }
+          ]
+        ]
+      }
+    }
   }
 }
