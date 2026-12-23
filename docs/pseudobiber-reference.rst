@@ -176,18 +176,21 @@
 :f_15_gerunds:
    Gerunds (participial forms functioning as nouns)
 
-   TODO If David agrees in browndw/pybiber#7, replace with DependencyMatcher rule that checks if it is a dobj/pobj or, crucially, chains up/down to one
+   Gerunds include verbal gerunds and nominal gerunds (nouns ending in `-ing`, such as `running`). Excludes proper nouns (`Hawking`), adjectives, progressive verbs, participial clauses, and count nouns taking an indefinite article (`a building`).
 
    * Running is fun.
    * Rather than seeking to eliminate all possibility of human error, organizations try to reduce it.
    * Future research should therefore adopt a more integrative approach that combines computational modeling of prediction errors with individual difference measures and clinical outcomes.
    * This approach focuses on reducing the likelihood of errors.
+   * She enjoys reading and writing.
 
    Counterexamples:
 
    * I am running.
-   * According to Steve, it's nice out.
-   * I bought something.
+   * We were walking and talking for two hours.
+   * You have got to be kidding me.
+   * What I am trying to say is simple.
+   * Nobody knows all of what is going on.
 
 :f_16_other_nouns:
    Other nouns (not counting gerunds and nominalizations)
@@ -595,7 +598,6 @@
 :f_50_discourse_particles:
    Discourse particles (e.g., *well*, *anyhow*, *anyway*)
 
-   TODO Switch to anything with RP POS, like MFTE?
 
    * Well, that's not a good idea.
    * Anyway, I started blasting.

@@ -137,8 +137,8 @@ Audit notes, comparing to pybiber/pseudobibeR:
   determiner; not sure why, but this excludes WH-questions like "What factors
   influence the choice of instruments?"
 - `f_14_nominalizations`: good
-- `f_15_gerunds`: doesn't match pybiber due to [pybiber issue
-  #7](https://github.com/browndw/pybiber/issues/7)
+- `f_15_gerunds`: Uses a different approach to pybiber to allow both VBG and
+  nouns with *-ing* endings.
 - `f_16_other_nouns`: pseudobibeR and pybiber filter out tokens containing "-",
   but I don't know why; should I replicate this?
 - `f_17_agentless_passives` and `f_18_by_passives`: Good. In a parallel

@@ -954,39 +954,78 @@
 
   "f_15_gerunds": {
     "description": "Gerunds (participial forms functioning as nouns)",
-    "comment": "TODO If David agrees in browndw/pybiber#7, replace with DependencyMatcher rule that checks if it is a dobj/pobj or, crucially, chains up/down to one",
+    "comment": "Gerunds include verbal gerunds and nominal gerunds (nouns ending in `-ing`, such as `running`). Excludes proper nouns (`Hawking`), adjectives, progressive verbs, participial clauses, and count nouns taking an indefinite article (`a building`).",
     "examples": [
       "Running is fun.",
       "Rather than seeking to eliminate all possibility of human error, organizations try to reduce it.",
       "Future research should therefore adopt a more integrative approach that combines computational modeling of prediction errors with individual difference measures and clinical outcomes.",
-      "This approach focuses on reducing the likelihood of errors."
+      "This approach focuses on reducing the likelihood of errors.",
+      "She enjoys reading and writing.",
+      "The committee focused on identifying and addressing the underlying causes.",
+      "They stopped arguing after dinner.",
+      "It is worth mentioning that the data were normalized.",
+      "She was finished with talking to him.",
+      "He left without saying goodbye.",
+      "There is no denying that the results are striking.",
+      "Single-grain dating of quartz requires careful calibration.",
+      "The mainstreaming of geospatial technologies has transformed land management.",
+      "She focused on puréeing the soup."
     ],
     "counterexamples": [
       "I am running.",
+      "We were walking and talking for two hours.",
+      "You have got to be kidding me.",
+      "What I am trying to say is simple.",
+      "Nobody knows all of what is going on.",
       "According to Steve, it's nice out.",
-      "I bought something."
+      "I bought something.",
+      "She woke up early in the morning.",
+      "The wedding took place in June.",
+      "Lightning struck the oak tree.",
+      "I heard wonderful things about the paintings.",
+      "Her feelings were hurt by the findings.",
+      "He walked into a building.",
+      "She had a strange feeling about it.",
+      "He is naturally stupid and annoying.",
+      "The road makes a steep and winding descent.",
+      "Jennings and Hawking published the paper.",
+      "She walked in, smiling and waving at the crowd.",
+      "With the echo of her laughter still ringing in his ears, he left.",
+      "I saw her running down the hill.",
+      "The bedroom door swings open.",
+      "She hated static cling.",
+      "We offered prayers of thanksgiving."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
-        "rules": [[
-          {"LOWER":
-           {"REGEX": ".*ings?$",
-            "NOT_IN": ["according", "anything", "beijing", "bing", "bings",
-                       "boeing", "bring", "ceiling", "ceilings", "cling",
-                       "clings", "darling", "ding", "dings", "during", "evening",
-                       "evenings", "everything", "fling", "flings", "inning",
-                       "innings", "irving", "king", "kings", "morning",
-                       "mornings", "nothing", "notwithstanding", "offspring",
-                       "offsprings", "outstanding", "ping", "pings", "ring",
-                       "rings", "sing", "sings", "something", "spring", "springs",
-                       "sterling", "sting", "stings", "string", "strings",
-                       "thanksgiving", "thanksgivings", "thing", "things",
-                       "wedding", "wing", "wing", "wings", "wings", "wrongdoing",
-                       "wyoming"]},
-           "DEP": {"IN": ["nsubj", "dobj", "pobj", "obj", "obl", "conj", "nmod", "csubj",
-                          "xcomp", "pcomp", "nsubjpass"]}}
-        ]]
+        "rules": [
+          [
+            {"TAG": "VBG",
+             "LOWER": {"REGEX": "^[^\\W\\d_](?:[^\\W\\d_]|-)*ing$"},
+             "DEP": {"IN": ["csubj", "csubjpass", "nsubj", "nsubjpass",
+                            "dobj", "pobj", "pcomp", "xcomp", "attr", "conj"]}}
+          ],
+          [
+            {"TAG": "NN",
+             "LOWER": {
+               "REGEX": "^[^\\W\\d_](?:[^\\W\\d_]|-)*ing$",
+               "NOT_IN": [
+                 "anything", "awning", "bing", "bling", "ceiling", "cling",
+                 "clothing", "darling", "ding", "dumpling", "earthling",
+                 "evening", "everything", "farthing", "fledgling", "fling",
+                 "gosling", "handwriting", "herring", "inning", "king",
+                 "lightning", "morning", "nothing", "offspring", "ping",
+                 "pudding", "railing", "ring", "sapling", "seedling",
+                 "shilling", "sibling", "sling", "something", "spring",
+                 "starling", "sterling", "sting", "string", "swing",
+                 "thanksgiving", "thing", "upbringing", "viking", "wedding",
+                 "wing", "wrongdoing", "yearling", "zing"
+               ]
+             },
+             "DEP": {"IN": ["nsubj", "nsubjpass", "dobj", "pobj", "attr", "conj"]}}
+          ]
+        ]
       }
     }
   },

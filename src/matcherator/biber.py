@@ -155,6 +155,83 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_gerunds(self, doc, matches):
+        """Produce f_15_gerunds by filtering non-gerund VBG and NN matches.
+
+        The Matcher rule matches candidate ``VBG`` and singular ``NN`` *-ing*
+        tokens in nominal or coordinated dependencies. Here we remove:
+
+        - ``VBG`` tokens with an ``aux`` or ``auxpass`` child, which are
+          progressive verbs or progressive infinitives (*we were walking*,
+          *what's going on*, *to be kidding*, *What I'm trying to get at*).
+        - ``with``-absolute participial clauses (*with the echo still
+          ringing*), where ``pcomp`` of *with* has an explicit subject child.
+        - ``conj`` tokens whose coordination head is not in an allowed nominal
+          or gerund role (or is itself a progressive verb, ``with``-absolute,
+          participial clause, finite verb, or adjective).
+        - ``NN`` tokens taking an indefinite article (*a building*, *a
+          feeling*), which are lexicalized count nouns rather than gerunds.
+
+        """
+
+        vbg_deps = {
+            "csubj", "csubjpass", "nsubj", "nsubjpass",
+            "dobj", "pobj", "pcomp", "xcomp", "attr",
+        }
+        nn_deps = {
+            "nsubj", "nsubjpass", "dobj", "pobj", "attr",
+        }
+
+        def has_aux(tok):
+            return any(c.dep_ in ("aux", "auxpass") for c in tok.children)
+
+        def is_with_absolute(tok):
+            return (
+                tok.dep_ == "pcomp"
+                and tok.head.lower_ == "with"
+                and any(c.dep_ in ("nsubj", "nsubjpass") for c in tok.children)
+            )
+
+        def keep(tok):
+            if tok.tag_ == "VBG":
+                if has_aux(tok) or is_with_absolute(tok):
+                    return False
+                if tok.dep_ == "conj":
+                    head = tok
+                    while head.dep_ == "conj" and head.head != head:
+                        head = head.head
+                    if has_aux(head) or is_with_absolute(head):
+                        return False
+                    if head.tag_ == "VBG":
+                        return head.dep_ in vbg_deps
+                    return (
+                        head.pos_ in ("NOUN", "PROPN", "PRON")
+                        and head.dep_ in nn_deps
+                    )
+                return tok.dep_ in vbg_deps
+
+            if tok.tag_ == "NN":
+                if any(c.dep_ == "det" and c.lower_ in ("a", "an")
+                       for c in tok.children):
+                    return False
+                if tok.dep_ == "conj":
+                    head = tok
+                    while head.dep_ == "conj" and head.head != head:
+                        head = head.head
+                    if has_aux(head) or is_with_absolute(head):
+                        return False
+                    return head.dep_ in (nn_deps | {"pcomp"})
+                return tok.dep_ in nn_deps
+
+            return False
+
+        matches["f_15_gerunds"] = [
+            m for m in matches["f_15_gerunds"]
+            if keep(doc[m[0]])
+        ]
+
+        return matches
+
     def _filter_other_nouns(self, matches):
         """Produce f_16_other_nouns.
 
@@ -421,6 +498,7 @@ class BiberMatcherator(Matcherator):
 
         matches = self._filter_passives(matches)
         matches = self._filter_that_deletion(doc, matches)
+        matches = self._filter_gerunds(doc, matches)
         matches = self._filter_other_nouns(matches)
         matches = self._filter_split_infinitive(matches)
         matches = self._filter_split_auxiliary(doc, matches)
