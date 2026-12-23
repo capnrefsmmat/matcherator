@@ -77,7 +77,13 @@
    * I bought it for myself.
    * Our examples are too simplistic.
    * My cup runneth over.
+   * Let's go to the store.
 
+   Counterexamples:
+
+   * It's raining.
+   * The dog's bone is missing.
+   * The US economy grew.
 
 :f_07_second_person_pronouns:
    Second-person pronouns

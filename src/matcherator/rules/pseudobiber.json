@@ -263,14 +263,22 @@
       "We are very confused.",
       "I bought it for myself.",
       "Our examples are too simplistic.",
-      "My cup runneth over."
+      "My cup runneth over.",
+      "Let's go to the store.",
+      "Let’s go to the store."
+    ],
+    "counterexamples": [
+      "It's raining.",
+      "The dog's bone is missing.",
+      "The US economy grew."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
         "rules": [[
           {"TAG": {"IN": ["PRP", "PRP$"]},
-           "LOWER": {"IN": ["i", "me", "us", "my", "we", "our", "myself", "ourselves"]}}
+           "LOWER": {"IN": ["i", "me", "us", "my", "we", "our", "myself",
+                            "ourselves", "'s", "’s"]}}
         ]]
       }
     }
