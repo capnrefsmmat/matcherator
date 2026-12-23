@@ -1294,7 +1294,19 @@
       "There is a feature in this sentence.",
       "We see that there exist four variables.",
       "There are students.",
-      "There is now a scholarship scheme."
+      "There is now a scholarship scheme.",
+      "There's a problem with this.",
+      "Is there any coffee left?",
+      "There seems to be a mistake.",
+      "I want there to be peace.",
+      "There being no objection, the motion passed."
+    ],
+    "counterexamples": [
+      "Put the book over there.",
+      "We stayed there for a week.",
+      "There she goes!",
+      "There, I fixed it.",
+      "Here is a feature in this sentence."
     ],
     "subrules": {
       "matcher": {

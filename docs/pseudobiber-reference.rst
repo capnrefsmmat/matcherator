@@ -291,7 +291,15 @@
    * We see that there exist four variables.
    * There are students.
    * There is now a scholarship scheme.
+   * There's a problem with this.
 
+   Counterexamples:
+
+   * Put the book over there.
+   * We stayed there for a week.
+   * There she goes!
+   * There, I fixed it.
+   * Here is a feature in this sentence.
 
 :f_21_that_verb_comp:
    *that* verb complements
