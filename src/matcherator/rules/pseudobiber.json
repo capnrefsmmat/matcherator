@@ -2403,7 +2403,6 @@
 
   "f_50_discourse_particles": {
     "description": "Discourse particles (e.g., *well*, *anyhow*, *anyway*)",
-    "comment": "TODO Switch to anything with RP POS, like MFTE?",
     "examples": [
       "Well, that's not a good idea.",
       "Anyway, I started blasting.",
