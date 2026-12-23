@@ -981,33 +981,118 @@
 
   "f_14_nominalizations": {
     "description": "Nominalizations",
-    "comment": "Verbs, adjectives, or other parts of speech made to function as nouns by adding a suffix such as *-tion*, *-ment*, *-ness*, or *-ity* (e.g., *adjustment*, *abandonment*).",
+    "comment": "Verbs, adjectives, or other parts of speech made to function as nouns by adding a nominalizing suffix: *-tion*, *-sion*, *-ment*, *-ness*, *-ity*, *-ance*, or *-ence* (plus plurals, requiring at least a two-character stem). Also includes deverbal *-al* nominalizations (e.g., *approval*, *removal*, *survival*). Excludes common non-derived or opaque nouns ending in those letters (e.g., *station*, *question*, *community*, *cement*, *version*, *evidence*, *science*, *hospital*).",
     "examples": [
-      "The adjustment was necessary."
+      "The adjustment was necessary.",
+      "Carbon emissions reached a record high.",
+      "They reached a final decision after the discussion.",
+      "The darkness made visibility poor.",
+      "Unity and stability were the primary goals.",
+      "The development of new applications accelerated.",
+      "Strict adherence to the protocol improved performance.",
+      "The emergence of resistance complicated maintenance.",
+      "The proposal received final approval after careful removal of errors."
     ],
     "counterexamples": [
-      "I went to the station."
+      "I went to the station.",
+      "She asked a difficult question.",
+      "The local community built a new library.",
+      "The sidewalk was made of cement.",
+      "Sodium forms a positively charged cation.",
+      "We watched television and compared each version.",
+      "The lab calibrated each instrument carefully.",
+      "There is little evidence in science for that chance.",
+      "The hospital ordered new material for the journal."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
-        "rules": [[
-          {"POS": "NOUN",
-           "LOWER": {"REGEX": "tion$|tions$|ment$|ments$|ness$|nesses$|ity$|ities$",
-                     "NOT_IN": [
-                       "apartment", "apartments", "attention", "business",
-                       "businesses", "capacities", "capacity", "cities", "city",
-                       "comment", "comments", "condition", "conditions", "document",
-                       "documents", "edition", "editions", "element", "elements",
-                       "environment", "environments", "experiment", "experiments",
-                       "fiction", "fictions", "function", "functions", "humanity",
-                       "identities", "identity", "mention", "mentions", "moment",
-                       "moments", "motion", "motions", "nation", "nations", "notion",
-                       "notions", "pity", "position", "positions", "qualities",
-                       "quality", "section", "sections", "solution", "solutions",
-                       "station", "stations", "tradition", "traditions",
-                       "universities", "university", "witness", "witnesses"]}}
-        ]]
+        "rules": [
+          [
+            {"POS": "NOUN",
+             "LOWER": {"REGEX": "^.{2,}(?:tion|tions|sion|sions|ment|ments|ness|nesses|ity|ities|ance|ances|ence|ences)$",
+                       "NOT_IN": [
+                         "advance", "advances", "affinities", "affinity",
+                         "ambition", "ambitions", "ambulance", "ambulances",
+                         "amenities", "amenity", "apartment", "apartments",
+                         "appliance", "appliances", "attention", "auction",
+                         "auctions", "audience", "audiences", "authorities",
+                         "authority", "balance", "balances", "basement",
+                         "basements", "business", "businesses", "capacities",
+                         "capacity", "caption", "captions", "cation", "cations",
+                         "caution", "cavities", "cavity", "celebrities",
+                         "celebrity", "cement", "chance", "chances",
+                         "charities", "charity", "circumstance",
+                         "circumstances", "cities", "city", "coalition",
+                         "coalitions", "comment", "comments", "commodities",
+                         "commodity", "communities", "community", "complement",
+                         "complements", "condition", "conditions", "conference",
+                         "conferences", "conscience", "consciences",
+                         "consequence", "consequences", "countenance",
+                         "countenances", "dance", "dances", "deities", "deity",
+                         "department", "departments", "dignity", "dimension",
+                         "dimensions", "distance", "distances", "document",
+                         "documents", "edition", "editions", "element",
+                         "elements", "emotion", "emotions", "emulsion",
+                         "emulsions", "entities", "entity", "entrance",
+                         "entrances", "environment", "environments", "equity",
+                         "essence", "essences", "evidence", "experience",
+                         "experiences", "experiment", "experiments",
+                         "facilities", "facility", "fence", "fences", "fiance",
+                         "fiances", "fiction", "fictions", "filament",
+                         "filaments", "finance", "finances", "fraction",
+                         "fractions", "fragment", "fragments", "function",
+                         "functions", "garment", "garments", "glance",
+                         "glances", "gravity", "harness", "harnesses",
+                         "humanity", "identities", "identity", "implement",
+                         "implements", "influence", "influences", "instance",
+                         "instances", "instrument", "instruments", "intuition",
+                         "intuitions", "junction", "junctions", "lance",
+                         "lances", "lesion", "lesions", "licence", "licences",
+                         "ligament", "ligaments", "lotion", "lotions",
+                         "mansion", "mansions", "mention", "mentions",
+                         "mission", "missions", "moment", "moments", "monument",
+                         "monuments", "motion", "motions", "nation", "nations",
+                         "notion", "notions", "nuisance", "nuisances",
+                         "nutrition", "occasion", "occasions", "opportunities",
+                         "opportunity", "option", "options", "parliament",
+                         "parliaments", "passion", "passions", "pavement",
+                         "pavements", "pension", "pensions", "petition",
+                         "petitions", "pigment", "pigments", "pity", "portion",
+                         "portions", "position", "positions", "potion",
+                         "potions", "qualities", "quality", "quantities",
+                         "quantity", "question", "questions", "ration",
+                         "rations", "romance", "romances", "sanction",
+                         "sanctions", "science", "sciences", "section",
+                         "sections", "sediment", "sediments", "segment",
+                         "segments", "sentence", "sentences", "sentiment",
+                         "sentiments", "sequence", "sequences", "session",
+                         "sessions", "solution", "solutions", "stance",
+                         "stances", "station", "stations", "substance",
+                         "substances", "supplement", "supplements",
+                         "television", "televisions", "testament", "testaments",
+                         "tradition", "traditions", "trance", "trances",
+                         "tuition", "universities", "university", "utilities",
+                         "utility", "velocities", "velocity", "version",
+                         "versions", "vicinity", "vision", "visions",
+                         "wilderness", "wildernesses", "witness", "witnesses"]}}
+          ],
+          [
+            {"POS": "NOUN",
+             "LOWER": {"IN": [
+               "approval", "approvals", "arrival", "arrivals",
+               "betrayal", "betrayals", "burial", "burials",
+               "denial", "denials", "dismissal", "dismissals",
+               "disposal", "disposals", "portrayal", "portrayals",
+               "proposal", "proposals", "refusal", "refusals",
+               "rehearsal", "rehearsals", "removal", "removals",
+               "renewal", "renewals", "retrieval", "retrievals",
+               "reversal", "reversals", "revival", "revivals",
+               "survival", "survivals", "upheaval", "upheavals",
+               "withdrawal", "withdrawals"
+             ]}}
+          ]
+        ]
       }
     }
   },

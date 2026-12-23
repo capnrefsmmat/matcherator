@@ -198,13 +198,21 @@
 :f_14_nominalizations:
    Nominalizations
 
-   Verbs, adjectives, or other parts of speech made to function as nouns by adding a suffix such as *-tion*, *-ment*, *-ness*, or *-ity* (e.g., *adjustment*, *abandonment*).
+   Verbs, adjectives, or other parts of speech made to function as nouns by adding a nominalizing suffix: *-tion*, *-sion*, *-ment*, *-ness*, *-ity*, *-ance*, or *-ence* (plus plurals, requiring at least a two-character stem). Also includes deverbal *-al* nominalizations (e.g., *approval*, *removal*, *survival*). Excludes common non-derived or opaque nouns ending in those letters (e.g., *station*, *question*, *community*, *cement*, *version*, *evidence*, *science*, *hospital*).
 
    * The adjustment was necessary.
+   * Carbon emissions reached a record high.
+   * They reached a final decision after the discussion.
+   * The darkness made visibility poor.
+   * Unity and stability were the primary goals.
 
    Counterexamples:
 
    * I went to the station.
+   * She asked a difficult question.
+   * The local community built a new library.
+   * The sidewalk was made of cement.
+   * Sodium forms a positively charged cation.
 
 :f_15_gerunds:
    Gerunds (participial forms functioning as nouns)

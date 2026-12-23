@@ -136,7 +136,9 @@ Audit notes, comparing to pybiber/pseudobibeR:
 - `f_13_wh_question`: pseudobibeR/pybiber don't allow the WH-word to be a
   determiner; not sure why, but this excludes WH-questions like "What factors
   influence the choice of instruments?"
-- `f_14_nominalizations`: good
+- `f_14_nominalizations`: We expanded coverage to include *-ance* and *-ence*
+  suffixes (performance, importance), *-sion* (emission, decision), words like
+  *arrival*, and more exclusions.
 - `f_15_gerunds`: Uses a different approach to pybiber to allow both VBG and
   nouns with *-ing* endings.
 - `f_16_other_nouns`: pseudobibeR and pybiber filter out tokens containing "-",
