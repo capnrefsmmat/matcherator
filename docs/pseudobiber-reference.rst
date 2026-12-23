@@ -323,14 +323,21 @@
 :f_22_that_adj_comp:
    *that* adjective complements
 
-   *that* clauses controlled by adjectival predicates. See Biber et al., 9.2.5.
+   *that* clauses controlled by adjectival predicates, including extraposed object-complement adjectives (*made it clear that...*). Excludes *such that* and correlative degree/result clauses (*so/too ADJ that...*; Biber et al., 7.14). See Biber et al., 9.2.5.
 
    * I'm glad that you like it.
-   * The values were so small that they did not have much of an effect on our model.
    * I'm sorry that you're sick.
    * It seems likely that you're nice.
    * It's nice that people say it to you unprompted.
+   * It is plausible that aberrant prediction error processing could result in sustained relief.
 
+   Counterexamples:
+
+   * The values were so small that they did not have much of an effect on our model.
+   * Choose x such that x is positive.
+   * I said that he was smart.
+   * The fact that he is smart helped.
+   * The red car that he bought is fast.
 
 :f_23_wh_clause:
    *wh-* clauses

@@ -489,6 +489,25 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_that_adj_comp(self, matches):
+        """Exclude degree/result clauses (*so/too ADJ that...*) and misordered
+        matches from ``f_22_that_adj_comp``.
+
+        Pattern 1 matches ``[adjective, comp_verb, that_comp]`` and Pattern 2
+        matches ``[verb, adjective, comp_verb, that_comp]``. In both, the
+        adjective is ``m[-3]`` and *that* is ``m[-1]``.
+
+        """
+
+        degree_adjs = {m[0] for m in matches["f_22_that_adj_comp:degree"]}
+
+        matches["f_22_that_adj_comp"] = [
+            m for m in matches["f_22_that_adj_comp"]
+            if m[-3] < m[-1] and m[-3] not in degree_adjs
+        ]
+
+        return matches
+
     def _compute_mean_word_length(self, doc):
 
         """Mean word length, excluding digits and URLs."""
@@ -516,6 +535,7 @@ class BiberMatcherator(Matcherator):
 
         matches = self._filter_passives(matches)
         matches = self._filter_that_verb_comp(doc, matches)
+        matches = self._filter_that_adj_comp(matches)
         matches = self._filter_that_deletion(doc, matches)
         matches = self._filter_gerunds(doc, matches)
         matches = self._filter_other_nouns(matches)

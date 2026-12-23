@@ -1370,10 +1370,9 @@
 
   "f_22_that_adj_comp": {
     "description": "*that* adjective complements",
-    "comment": "*that* clauses controlled by adjectival predicates. See Biber et al., 9.2.5.",
+    "comment": "*that* clauses controlled by adjectival predicates, including extraposed object-complement adjectives (*made it clear that...*). Excludes *such that* and correlative degree/result clauses (*so/too ADJ that...*; Biber et al., 7.14). See Biber et al., 9.2.5.",
     "examples": [
       "I'm glad that you like it.",
-      "The values were so small that they did not have much of an effect on our model.",
       "I'm sorry that you're sick.",
       "It seems likely that you're nice.",
       "It's nice that people say it to you unprompted.",
@@ -1381,7 +1380,17 @@
       "You are undoubtedly right that this is a matching sentence.",
       "I'm afraid that it's a bad idea.",
       "It became clear that he was right.",
-      "It remains plausible that task switching involves inhibition."
+      "It remains plausible that task switching involves inhibition.",
+      "He made it clear that he would not attend.",
+      "She found it surprising that he agreed."
+    ],
+    "counterexamples": [
+      "The values were so small that they did not have much of an effect on our model.",
+      "Choose x such that x is positive.",
+      "I said that he was smart.",
+      "The fact that he is smart helped.",
+      "The red car that he bought is fast.",
+      "I am glad you like it."
     ],
     "subrules": {
       "dependency": {
@@ -1390,13 +1399,13 @@
           [
             {
               "RIGHT_ID": "adjective",
-              "RIGHT_ATTRS": {"POS": "ADJ"}
+              "RIGHT_ATTRS": {"POS": "ADJ", "LOWER": {"NOT_IN": ["such"]}}
             },
             {
               "LEFT_ID": "adjective",
               "REL_OP": ">",
               "RIGHT_ID": "comp_verb",
-              "RIGHT_ATTRS": {"DEP": "ccomp", "POS": {"IN": ["VERB", "AUX"]}}
+              "RIGHT_ATTRS": {"DEP": {"IN": ["ccomp", "advcl"]}, "POS": {"IN": ["VERB", "AUX"]}}
             },
             {
               "LEFT_ID": "comp_verb",
@@ -1414,7 +1423,7 @@
               "LEFT_ID": "verb",
               "REL_OP": ">",
               "RIGHT_ID": "adjective",
-              "RIGHT_ATTRS": {"POS": "ADJ", "DEP": "acomp"}
+              "RIGHT_ATTRS": {"POS": "ADJ", "DEP": "acomp", "LOWER": {"NOT_IN": ["such"]}}
             },
             {
               "LEFT_ID": "verb",
@@ -1430,6 +1439,23 @@
             }
           ]
         ]
+      },
+      "degree": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Adjectives modified by a degree adverb (*so*, *too*)",
+        "rules": [[
+          {
+            "RIGHT_ID": "adjective",
+            "RIGHT_ATTRS": {"POS": "ADJ"}
+          },
+          {
+            "LEFT_ID": "adjective",
+            "REL_OP": ">",
+            "RIGHT_ID": "degree_adv",
+            "RIGHT_ATTRS": {"DEP": "advmod", "LOWER": {"IN": ["so", "too"]}}
+          }
+        ]]
       }
     }
   },
