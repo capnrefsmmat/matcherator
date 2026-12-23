@@ -335,7 +335,12 @@
     "description": "Pronoun *it*, *its*, or *itself*",
     "examples": [
       "Its size is astounding.",
-      "It destroyed itself during the attempt."
+      "It destroyed itself during the attempt.",
+      "It's raining."
+    ],
+    "counterexamples": [
+      "The IT department fixed the server.",
+      "They analyzed the internal transcribed spacer (ITS)."
     ],
     "subrules": {
       "matcher": {

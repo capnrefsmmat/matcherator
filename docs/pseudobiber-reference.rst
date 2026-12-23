@@ -114,7 +114,12 @@
 
    * Its size is astounding.
    * It destroyed itself during the attempt.
+   * It's raining.
 
+   Counterexamples:
+
+   * The IT department fixed the server.
+   * They analyzed the internal transcribed spacer (ITS).
 
 :f_10_demonstrative_pronoun:
    Demonstrative pronouns, i.e., pronouns being used to replace a noun
