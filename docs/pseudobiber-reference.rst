@@ -124,7 +124,7 @@
 :f_10_demonstrative_pronoun:
    Demonstrative pronouns, i.e., pronouns being used to replace a noun
 
-   See Quirk et al., 6.40-44.
+   Excludes demonstrative determiners (``det``, counted in ``f_51_demonstratives``), relative *that* (``WDT``), complementizer *that* (``mark``), and degree-adverb *that* (``advmod``). See Quirk et al., 6.40-44.
 
    * That is an example sentence.
    * This is silly.
@@ -135,6 +135,10 @@
    Counterexamples:
 
    * That duck is cute.
+   * These books are old.
+   * The book that fell was mine.
+   * The man that I saw left.
+   * I know that he left.
 
 :f_11_indefinite_pronouns:
    Indefinite pronouns (e.g., *anybody*, *nothing*, *someone*)

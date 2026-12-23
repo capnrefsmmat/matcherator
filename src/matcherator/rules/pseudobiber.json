@@ -355,34 +355,40 @@
 
   "f_10_demonstrative_pronoun": {
     "description": "Demonstrative pronouns, i.e., pronouns being used to replace a noun",
-    "comment": "See Quirk et al., 6.40-44.",
+    "comment": "Excludes demonstrative determiners (``det``, counted in ``f_51_demonstratives``), relative *that* (``WDT``), complementizer *that* (``mark``), and degree-adverb *that* (``advmod``). See Quirk et al., 6.40-44.",
     "examples": [
       "That is an example sentence.",
       "This is silly.",
       "You're better than this.",
       "One day, all of this will be yours.",
-      "Have you seen this?"
+      "Have you seen this?",
+      "This was done yesterday.",
+      "The problem is this.",
+      "The winners are those who try.",
+      "I bought this and that.",
+      "Networks are important for firms, especially those that innovate.",
+      "Give this a try.",
+      "I'm not going to call you that.",
+      "In many cases this means changing behavior.",
+      "I gave John this."
     ],
     "counterexamples": [
-      "That duck is cute."
+      "That duck is cute.",
+      "These books are old.",
+      "The book that fell was mine.",
+      "The man that I saw left.",
+      "I know that he left.",
+      "It is not that big."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
-        "rules": [
-          [
-            {"TAG": {"IN": ["NN", "NNS", "NNP", "NNPS",
-                            "CD", "DT"]},
-             "OP": "!"},
-            {"TAG": "DT", "DEP": {"IN": ["nsubj", "dobj", "pobj"]},
-             "LOWER": {"IN": ["that", "this", "these", "those"]}}
-          ],
-          [
-            {"TAG": "DT", "DEP": {"IN": ["nsubj", "dobj", "pobj"]},
-             "LOWER": {"IN": ["that", "this", "these", "those"]},
-             "IS_SENT_START": true}
-          ]
-        ]
+        "rules": [[
+          {"TAG": "DT",
+           "DEP": {"IN": ["nsubj", "nsubjpass", "dobj", "pobj", "dative",
+                          "attr", "conj", "appos", "oprd", "ROOT"]},
+           "LOWER": {"IN": ["that", "this", "these", "those"]}}
+        ]]
       }
     }
   },
