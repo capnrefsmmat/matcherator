@@ -363,6 +363,37 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_adverbs(self, matches):
+        """Produce f_42_adverbs by excluding adverbs matched by other features.
+
+        Biber's total adverbs feature excludes adverbs that are already counted
+        as place adverbials, time adverbials, downtoners, hedges, or
+        amplifiers.
+
+        """
+
+        excluded_features = (
+            "f_04_place_adverbials",
+            "f_05_time_adverbials",
+            "f_46_downtoners",
+            "f_47_hedges",
+            "f_48_amplifiers",
+        )
+
+        excluded_tokens = {
+            idx
+            for feature in excluded_features
+            for start, end in matches[feature]
+            for idx in range(start, end)
+        }
+
+        matches["f_42_adverbs"] = [
+            m for m in matches["f_42_adverbs"]
+            if m[0] not in excluded_tokens
+        ]
+
+        return matches
+
     def _compute_mean_word_length(self, doc):
 
         """Mean word length, excluding digits and URLs."""
@@ -397,6 +428,7 @@ class BiberMatcherator(Matcherator):
         matches = self._filter_wh_question(matches)
         matches = self._filter_pied_piping(matches)
         matches = self._filter_sentence_relatives(doc, matches)
+        matches = self._filter_adverbs(matches)
 
         doc._.matcherator_biber = matches
         # _ attributes must be serializable; sets aren't, so use a list

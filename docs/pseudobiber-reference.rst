@@ -540,9 +540,17 @@
 :f_42_adverbs:
    Total adverbs
 
+   All adverbs, excluding those counted as place adverbials (``f_04_place_adverbials``), time adverbials (``f_05_time_adverbials``), downtoners (``f_46_downtoners``), hedges (``f_47_hedges``), or amplifiers (``f_48_amplifiers``).
 
    * Unfortunately, that's the case.
 
+   Counterexamples:
+
+   * Let's go outside.
+   * I will leave momentarily.
+   * It was somewhat difficult.
+   * Maybe it is true.
+   * It is more or less complete.
 
 :f_45_conjuncts:
    Conjuncts
