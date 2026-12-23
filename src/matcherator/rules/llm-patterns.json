@@ -574,5 +574,66 @@
         ]
       }
     }
+  },
+
+  "numeral_led_summary": {
+    "description": "Sentence-initial bare cardinal numeral modifying a plural subject with a present-tense transitive verb",
+    "comment": "Enumerated structural/summary lead-in (e.g. 'Five X underpin Y', 'Four X shape Y') avoiding existential 'there are' or human-agent phrasing.",
+    "examples": [
+      "Five internal building blocks underpin these proposals.",
+      "Eighteen proposals span four themes to browse by area.",
+      "Four platform limits shape every concept in this deck.",
+      "Three core principles guide our architecture.",
+      "Three Sartrean concepts structure the analysis."
+    ],
+    "counterexamples": [
+      "There are five internal building blocks that underpin these proposals.",
+      "The five internal building blocks underpin these proposals.",
+      "Five participants completed the task.",
+      "Three studies found no significant effect.",
+      "Four million people live in the city.",
+      "Five items are available."
+    ],
+    "subrules": {
+      "dependency": {
+        "type": "DependencyMatcher",
+        "rules": [[
+          {
+            "RIGHT_ID": "verb",
+            "RIGHT_ATTRS": {
+              "POS": "VERB",
+              "TAG": "VBP"
+            }
+          },
+          {
+            "LEFT_ID": "verb",
+            "REL_OP": ">",
+            "RIGHT_ID": "subj",
+            "RIGHT_ATTRS": {
+              "DEP": "nsubj",
+              "TAG": "NNS"
+            }
+          },
+          {
+            "LEFT_ID": "subj",
+            "REL_OP": ">",
+            "RIGHT_ID": "num",
+            "RIGHT_ATTRS": {
+              "DEP": "nummod",
+              "POS": "NUM",
+              "IS_SENT_START": true
+            }
+          },
+          {
+            "LEFT_ID": "verb",
+            "REL_OP": ">",
+            "RIGHT_ID": "obj",
+            "RIGHT_ATTRS": {
+              "DEP": "dobj"
+            }
+          }
+        ]]
+      }
+    }
   }
 }
