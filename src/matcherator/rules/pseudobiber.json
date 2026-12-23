@@ -265,20 +265,23 @@
       "Our examples are too simplistic.",
       "My cup runneth over.",
       "Let's go to the store.",
-      "Let’s go to the store."
+      "Let’s go to the store.",
+      "That book is mine.",
+      "That house is ours."
     ],
     "counterexamples": [
       "It's raining.",
       "The dog's bone is missing.",
-      "The US economy grew."
+      "The US economy grew.",
+      "The coal mine collapsed."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
         "rules": [[
           {"TAG": {"IN": ["PRP", "PRP$"]},
-           "LOWER": {"IN": ["i", "me", "us", "my", "we", "our", "myself",
-                            "ourselves", "'s", "’s"]}}
+           "LOWER": {"IN": ["i", "me", "us", "my", "mine", "we", "our", "ours",
+                            "myself", "ourself", "ourselves", "'s", "’s"]}}
         ]]
       }
     }
@@ -290,15 +293,16 @@
       "You are reading this example.",
       "I noticed that thy pants are on fire.",
       "Take control of thyself.",
-      "Your simian countenance suggests a heritage unusually rich in species diversity."
+      "Your simian countenance suggests a heritage unusually rich in species diversity.",
+      "Take yours and leave."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
         "rules": [[
           {"TAG": {"IN": ["PRP", "PRP$"]},
-           "LOWER": {"IN": ["you", "your", "yourself", "yourselves", "thy", "thee",
-                            "thyself", "thou"]}}
+           "LOWER": {"IN": ["you", "your", "yours", "yourself", "yourselves",
+                            "thy", "thine", "thee", "thyself", "thou", "ye"]}}
         ]]
       }
     }
@@ -309,7 +313,10 @@
     "examples": [
       "Their pants are collectively on fire.",
       "He is a liar.",
-      "When I asked her, she disagreed."
+      "When I asked her, she disagreed.",
+      "Take hers off the table.",
+      "Europe has theirs this year.",
+      "Someone should ask themself that question."
     ],
     "subrules": {
       "matcher": {
@@ -317,8 +324,8 @@
         "rules": [[
           {"TAG": {"IN": ["PRP", "PRP$"]},
            "LOWER": {"IN": [
-             "she", "he", "they", "her", "him", "them", "his", "their", "himself",
-             "herself", "themselves"]}}
+             "she", "he", "they", "her", "hers", "him", "them", "his", "their",
+             "theirs", "himself", "herself", "themself", "themselves"]}}
         ]]
       }
     }

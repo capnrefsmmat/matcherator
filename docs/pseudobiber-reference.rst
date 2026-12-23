@@ -84,6 +84,7 @@
    * It's raining.
    * The dog's bone is missing.
    * The US economy grew.
+   * The coal mine collapsed.
 
 :f_07_second_person_pronouns:
    Second-person pronouns
@@ -93,6 +94,7 @@
    * I noticed that thy pants are on fire.
    * Take control of thyself.
    * Your simian countenance suggests a heritage unusually rich in species diversity.
+   * Take yours and leave.
 
 
 :f_08_third_person_pronouns:
@@ -102,6 +104,8 @@
    * Their pants are collectively on fire.
    * He is a liar.
    * When I asked her, she disagreed.
+   * Take hers off the table.
+   * Europe has theirs this year.
 
 
 :f_09_pronoun_it:
