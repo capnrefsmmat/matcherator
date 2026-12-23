@@ -304,11 +304,21 @@
 :f_21_that_verb_comp:
    *that* verb complements
 
+   *that* used to introduce a verb complement clause. Excludes linking-verb adjective complements (e.g., *It became clear that...*, counted in ``f_22_that_adj_comp``) and subject-predicative *that*-clauses after copular *be* (*The problem is that...*). See Biber et al., 9.2.
 
    * I said that he went.
    * This finding suggests that the item may be green.
    * We see that the data is unimodal.
+   * It was reported that the flight was delayed.
+   * It appears that he left.
 
+   Counterexamples:
+
+   * The fact that he left surprised us.
+   * We are working on the assumption that the model is linear.
+   * He spoke softly so that nobody would hear.
+   * The problem is that he left.
+   * I'm glad that you like it.
 
 :f_22_that_adj_comp:
    *that* adjective complements

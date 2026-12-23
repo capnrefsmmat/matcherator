@@ -1320,10 +1320,22 @@
 
   "f_21_that_verb_comp": {
     "description": "*that* verb complements",
+    "comment": "*that* used to introduce a verb complement clause. Excludes linking-verb adjective complements (e.g., *It became clear that...*, counted in ``f_22_that_adj_comp``) and subject-predicative *that*-clauses after copular *be* (*The problem is that...*). See Biber et al., 9.2.",
     "examples": [
       "I said that he went.",
       "This finding suggests that the item may be green.",
-      "We see that the data is unimodal."
+      "We see that the data is unimodal.",
+      "It was reported that the flight was delayed.",
+      "It appears that he left."
+    ],
+    "counterexamples": [
+      "The fact that he left surprised us.",
+      "We are working on the assumption that the model is linear.",
+      "He spoke softly so that nobody would hear.",
+      "The problem is that he left.",
+      "I'm glad that you like it.",
+      "It became clear that he was right.",
+      "It remains plausible that task switching involves inhibition."
     ],
     "failed_counterexamples": [
       {
@@ -1367,7 +1379,9 @@
       "It's nice that people say it to you unprompted.",
       "It is plausible that aberrant prediction error processing could result in sustained relief.",
       "You are undoubtedly right that this is a matching sentence.",
-      "I'm afraid that it's a bad idea."
+      "I'm afraid that it's a bad idea.",
+      "It became clear that he was right.",
+      "It remains plausible that task switching involves inhibition."
     ],
     "subrules": {
       "dependency": {
@@ -1394,7 +1408,7 @@
           [
             {
               "RIGHT_ID": "verb",
-              "RIGHT_ATTRS": {"POS": "AUX"}
+              "RIGHT_ATTRS": {"POS": {"IN": ["AUX", "VERB"]}}
             },
             {
               "LEFT_ID": "verb",

@@ -471,6 +471,24 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_that_verb_comp(self, doc, matches):
+        """Exclude *that* adjective complements attached to linking verbs.
+
+        For linking verbs like *become* or *remain* (*It became clear that...*),
+        spaCy attaches both the adjective (``acomp``) and the *that*-clause
+        (``ccomp``) to the verb. Those are *that* adjective complements
+        (``f_22_that_adj_comp``), not *that* verb complements.
+
+        """
+
+        matches["f_21_that_verb_comp"] = [
+            m for m in matches["f_21_that_verb_comp"]
+            if not any(c.dep_ == "acomp" and c.pos_ == "ADJ"
+                       for c in doc[m[0]].children)
+        ]
+
+        return matches
+
     def _compute_mean_word_length(self, doc):
 
         """Mean word length, excluding digits and URLs."""
@@ -497,6 +515,7 @@ class BiberMatcherator(Matcherator):
         matches = self._match(doc)
 
         matches = self._filter_passives(matches)
+        matches = self._filter_that_verb_comp(doc, matches)
         matches = self._filter_that_deletion(doc, matches)
         matches = self._filter_gerunds(doc, matches)
         matches = self._filter_other_nouns(matches)
