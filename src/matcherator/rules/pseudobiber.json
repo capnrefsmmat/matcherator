@@ -16,18 +16,37 @@
 
   "f_02_perfect_aspect": {
     "description": "Words in the perfect aspect, indicated by *have* as an auxiliary verb",
+    "comment": "Matches forms of *have* (*have*, *has*, *had*, *having*, *'ve*) acting as auxiliary to put a verb into the past or present perfect aspect. See Biber et al., 6.3.",
     "examples": [
       "I have written this sentence.",
       "Have you been on a student exchange?",
       "She has already seen it.",
       "He has been told before.",
-      "Is this the last novel you've read?"
+      "Is this the last novel you've read?",
+      "Having finished the work, she went home.",
+      "He had no recollection of having climbed the stairs.",
+      "Despite having been proved effective, the policy has drawbacks.",
+      "It would've been much better.",
+      "She might've left early.",
+      "He claims to have seen it.",
+      "Had I known, I would have stayed.",
+      "She seems to have been waiting for hours.",
+      "We’ve been to the store."
+    ],
+    "counterexamples": [
+      "I have a car.",
+      "I have to go now.",
+      "She had to leave early.",
+      "I had my car repaired.",
+      "She had him leave.",
+      "We have yet to see the results.",
+      "Having a good time is important."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
         "rules": [[
-          {"LEMMA": "have", "DEP": "aux"}
+          {"LOWER": {"IN": ["have", "has", "had", "having", "'ve", "’ve"]}, "DEP": "aux"}
         ]]
       }
     }

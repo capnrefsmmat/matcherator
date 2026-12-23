@@ -8,6 +8,7 @@
 :f_02_perfect_aspect:
    Words in the perfect aspect, indicated by *have* as an auxiliary verb
 
+   Matches forms of *have* (*have*, *has*, *had*, *having*, *'ve*) acting as auxiliary to put a verb into the past or present perfect aspect. See Biber et al., 6.3.
 
    * I have written this sentence.
    * Have you been on a student exchange?
@@ -15,6 +16,13 @@
    * He has been told before.
    * Is this the last novel you've read?
 
+   Counterexamples:
+
+   * I have a car.
+   * I have to go now.
+   * She had to leave early.
+   * I had my car repaired.
+   * She had him leave.
 
 :f_03_present_tense:
    Verbs in the present tense
