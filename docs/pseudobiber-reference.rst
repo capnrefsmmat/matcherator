@@ -141,15 +141,21 @@
    * I know that he left.
 
 :f_11_indefinite_pronouns:
-   Indefinite pronouns (e.g., *anybody*, *nothing*, *someone*)
+   Indefinite pronouns (e.g., *anybody*, *nothing*, *someone*, *no one*)
 
+   Unlike Biber, *nowhere* is excluded because it is a place adverbial already counted in ``f_04_place_adverbials``.
 
    * Well, someone has to do it.
    * Nobody is ever interested in this topic.
-   * The project went nowhere.
    * Everyone likes this example.
    * Something's not right.
+   * None of the options worked.
 
+   Counterexamples:
+
+   * The project went nowhere.
+   * No one method is favoured over another.
+   * We went to opening night of Much Ado About Nothing.
 
 :f_12_proverb_do:
    Pro-verb *do*

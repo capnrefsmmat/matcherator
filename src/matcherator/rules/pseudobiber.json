@@ -394,24 +394,39 @@
   },
 
   "f_11_indefinite_pronouns": {
-    "description": "Indefinite pronouns (e.g., *anybody*, *nothing*, *someone*)",
+    "description": "Indefinite pronouns (e.g., *anybody*, *nothing*, *someone*, *no one*)",
+    "comment": "Unlike Biber, *nowhere* is excluded because it is a place adverbial already counted in ``f_04_place_adverbials``.",
     "examples": [
       "Well, someone has to do it.",
       "Nobody is ever interested in this topic.",
-      "The project went nowhere.",
       "Everyone likes this example.",
-      "Something's not right."
+      "Something's not right.",
+      "None of the options worked.",
+      "No one else in the building was injured.",
+      "She felt that no one should have to go through that."
+    ],
+    "counterexamples": [
+      "The project went nowhere.",
+      "No one method is favoured over another.",
+      "We went to opening night of Much Ado About Nothing."
     ],
     "subrules": {
       "matcher": {
         "type": "Matcher",
-        "rules": [[
-          {"LOWER": {"IN": [
-            "anybody", "anyone", "anything", "everybody", "everyone",
-            "everything", "nobody", "none", "nothing", "nowhere", "somebody",
-            "someone", "something"
-          ]}}
-        ]]
+        "rules": [
+          [
+            {"TAG": "NN",
+             "LOWER": {"IN": [
+               "anybody", "anyone", "anything", "everybody", "everyone",
+               "everything", "nobody", "none", "no-one", "nothing", "somebody",
+               "someone", "something"
+             ]}}
+          ],
+          [
+            {"LOWER": "no", "TAG": "DT"},
+            {"LOWER": "one", "TAG": {"IN": ["NN", "PRP"]}}
+          ]
+        ]
       }
     }
   },
