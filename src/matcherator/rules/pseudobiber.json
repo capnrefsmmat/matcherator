@@ -1647,7 +1647,7 @@
 
   "f_25_present_participle": {
     "description": "Present participial adverbial clauses",
-    "comment": "Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.",
+    "comment": "Syntactically detached clauses only (at sentence start or after clause-separating punctuation, allowing intervening adverbs such as *not*, *thus*, or *thereby*), matching Biber's definition. Excludes finite progressive verbs (``VBG`` with an ``aux`` child), gerunds, and reduced relative clauses (``f_28_present_participle_whiz``).",
     "examples": [
       "Stuffing his mouth with cookies, Joe ran out the door.",
       "Joe ran out the door, stuffing his mouth with cookies.",
@@ -1656,7 +1656,19 @@
       "Turning the blind corner, the cyclist suddenly collided with a pedestrian.",
       "The ancient water pipes finally burst during the sudden freeze, flooding the entire basement in a matter of minutes.",
       "The exhausted marathon runner collapsed just past the finish line, gasping for air and clutching his side.",
-      "Practicing for just twenty minutes a day, you can master the basic chords on a guitar within a single month."
+      "Practicing for just twenty minutes a day, you can master the basic chords on a guitar within a single month.",
+      "Not knowing what to do, she stayed home.",
+      "Carefully examining the data, we found a clear pattern.",
+      "DKG is a highly unstable compound, readily forming a wide range of by-products.",
+      "The residency fee was lifted in 2017, thus leaving many others in limbo."
+    ],
+    "counterexamples": [
+      "When he was running down the street, he tripped.",
+      "When I am bored, I feel like I'm just \"waiting to die.\"",
+      "Running down the street is fun.",
+      "After finishing the work, she left.",
+      "The man running down the street is my brother.",
+      "We measured the signal-to-noise ratio (SNR) using standard techniques."
     ],
     "subrules": {
       "matcher": {
@@ -1667,24 +1679,54 @@
              "IS_SENT_START": true}
           ],
           [
-            {"IS_PUNCT": true},
+            {"TAG": "RB", "IS_SENT_START": true},
+            {"TAG": "RB", "OP": "*"},
+            {"TAG": "VBG", "DEP": "advcl"}
+          ],
+          [
+            {"TEXT": {"IN": [",", ";", ":", "(", "—", "–", "--"]}},
+            {"TAG": "RB", "OP": "*"},
             {"TAG": "VBG", "DEP": "advcl"}
           ]
         ]
+      },
+      "has_aux": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Present participles with an auxiliary verb (progressive verbs)",
+        "rules": [[
+          {
+            "RIGHT_ID": "vbg",
+            "RIGHT_ATTRS": {"TAG": "VBG", "DEP": "advcl"}
+          },
+          {
+            "LEFT_ID": "vbg",
+            "REL_OP": ">",
+            "RIGHT_ID": "aux",
+            "RIGHT_ATTRS": {"DEP": {"IN": ["aux", "auxpass"]}}
+          }
+        ]]
       }
     }
   },
 
   "f_26_past_participle": {
     "description": "Past participial adverbial clauses",
-    "comment": "Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.",
+    "comment": "Syntactically detached clauses only (at sentence start or after clause-separating punctuation, allowing intervening adverbs such as *once*, *first*, or *originally*), matching Biber's definition. Excludes finite passive and perfect verbs (``VBN`` with an ``aux``/``auxpass`` child) and reduced relative clauses (``f_27_past_participle_whiz``).",
     "examples": [
       "Built in a single week, the house would stand for fifty years.",
       "Stored in a cool, dry place, these heirloom seeds can remain viable for up to five years.",
-      "The suspect finally confessed to the embezzlement scheme, cornered by the undeniable forensic evidence."
+      "The suspect finally confessed to the embezzlement scheme, cornered by the undeniable forensic evidence.",
+      "First considered by philosophers, visual imagery became a central topic in psychology.",
+      "Once detached from the metal electrode, the ions oxidize further.",
+      "The region is characterised by large density gradients, experimentally observed by Abate."
     ],
     "counterexamples": [
-      "After the bridge has been been built in a single week, it will fall down."
+      "After the bridge has been built in a single week, it will fall down.",
+      "Firms resist change because they are 'locked in' by industry regimes.",
+      "I've also, finally, hooked into an awesome network of therapists.",
+      "The solution produced by this process is effective.",
+      "Extrapolation involves moving from a strength-dominated to a gravity-dominated regime."
     ],
     "subrules": {
       "matcher": {
@@ -1695,10 +1737,33 @@
              "IS_SENT_START": true}
           ],
           [
-            {"IS_PUNCT": true},
+            {"TAG": "RB", "IS_SENT_START": true},
+            {"TAG": "RB", "OP": "*"},
+            {"TAG": "VBN", "DEP": "advcl"}
+          ],
+          [
+            {"TEXT": {"IN": [",", ";", ":", "(", "—", "–", "--"]}},
+            {"TAG": "RB", "OP": "*"},
             {"TAG": "VBN", "DEP": "advcl"}
           ]
         ]
+      },
+      "has_aux": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Past participles with an auxiliary verb (finite passive or perfect verbs)",
+        "rules": [[
+          {
+            "RIGHT_ID": "vbn",
+            "RIGHT_ATTRS": {"TAG": "VBN", "DEP": "advcl"}
+          },
+          {
+            "LEFT_ID": "vbn",
+            "REL_OP": ">",
+            "RIGHT_ID": "aux",
+            "RIGHT_ATTRS": {"DEP": {"IN": ["aux", "auxpass"]}}
+          }
+        ]]
       }
     }
   },

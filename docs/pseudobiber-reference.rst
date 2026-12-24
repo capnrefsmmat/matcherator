@@ -369,7 +369,7 @@
 :f_25_present_participle:
    Present participial adverbial clauses
 
-   Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.
+   Syntactically detached clauses only (at sentence start or after clause-separating punctuation, allowing intervening adverbs such as *not*, *thus*, or *thereby*), matching Biber's definition. Excludes finite progressive verbs (``VBG`` with an ``aux`` child), gerunds, and reduced relative clauses (``f_28_present_participle_whiz``).
 
    * Stuffing his mouth with cookies, Joe ran out the door.
    * Joe ran out the door, stuffing his mouth with cookies.
@@ -377,19 +377,32 @@
    * Hoping to avoid the rush hour traffic, we left the city long before dawn.
    * Turning the blind corner, the cyclist suddenly collided with a pedestrian.
 
+   Counterexamples:
+
+   * When he was running down the street, he tripped.
+   * When I am bored, I feel like I'm just "waiting to die."
+   * Running down the street is fun.
+   * After finishing the work, she left.
+   * The man running down the street is my brother.
 
 :f_26_past_participle:
    Past participial adverbial clauses
 
-   Syntactically detached clauses only (i.e., after punctuation or at the start of a sentence), to match Biber's definition.
+   Syntactically detached clauses only (at sentence start or after clause-separating punctuation, allowing intervening adverbs such as *once*, *first*, or *originally*), matching Biber's definition. Excludes finite passive and perfect verbs (``VBN`` with an ``aux``/``auxpass`` child) and reduced relative clauses (``f_27_past_participle_whiz``).
 
    * Built in a single week, the house would stand for fifty years.
    * Stored in a cool, dry place, these heirloom seeds can remain viable for up to five years.
    * The suspect finally confessed to the embezzlement scheme, cornered by the undeniable forensic evidence.
+   * First considered by philosophers, visual imagery became a central topic in psychology.
+   * Once detached from the metal electrode, the ions oxidize further.
 
    Counterexamples:
 
-   * After the bridge has been been built in a single week, it will fall down.
+   * After the bridge has been built in a single week, it will fall down.
+   * Firms resist change because they are 'locked in' by industry regimes.
+   * I've also, finally, hooked into an awesome network of therapists.
+   * The solution produced by this process is effective.
+   * Extrapolation involves moving from a strength-dominated to a gravity-dominated regime.
 
 :f_27_past_participle_whiz:
    Past participial postnominal (reduced relative) clauses

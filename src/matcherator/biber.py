@@ -508,6 +508,23 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_participles(self, matches):
+        """Exclude finite progressive, passive, and perfect verbs from
+        ``f_25_present_participle`` and ``f_26_past_participle``.
+
+        Each Matcher span ends at the participle token (index ``m[1] - 1``).
+
+        """
+
+        for feat in ("f_25_present_participle", "f_26_past_participle"):
+            aux_toks = {m[0] for m in matches[f"{feat}:has_aux"]}
+            matches[feat] = [
+                m for m in matches[feat]
+                if (m[1] - 1) not in aux_toks
+            ]
+
+        return matches
+
     def _compute_mean_word_length(self, doc):
 
         """Mean word length, excluding digits and URLs."""
@@ -536,6 +553,7 @@ class BiberMatcherator(Matcherator):
         matches = self._filter_passives(matches)
         matches = self._filter_that_verb_comp(doc, matches)
         matches = self._filter_that_adj_comp(matches)
+        matches = self._filter_participles(matches)
         matches = self._filter_that_deletion(doc, matches)
         matches = self._filter_gerunds(doc, matches)
         matches = self._filter_other_nouns(matches)
