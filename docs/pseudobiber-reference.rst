@@ -407,22 +407,40 @@
 :f_27_past_participle_whiz:
    Past participial postnominal (reduced relative) clauses
 
-   Includes participles inline in the text, as defined by Biber, as well as those in clauses set off by other punctuation.
+   Includes postnominal past participles modifying nouns, proper nouns, or pronouns (e.g., *those required for...*), both inline and set off by punctuation, as well as progressive-passive reduced relatives (*an idea being advanced*).
 
    * The solution produced by this process is effective.
    * Steve, considered here, is a serious man.
    * Sharon's knowledge of grammar, combined with years of experience diagramming sentences, helped her write a past participle.
+   * New movement patterns, such as those required for sports, take practice.
+   * Another transformative idea being advanced by Volvo is automatic braking.
 
+   Counterexamples:
+
+   * Research provided evidence that the ability might be critically affected.
+   * The scheme classifies landscapes into ten zones, as shown in Fig. 1.
+   * There is still a task to be performed.
+   * The solution that was produced by this process is effective.
+   * The produced solution worked well.
 
 :f_28_present_participle_whiz:
    Present participial postnominal (reduced relative) clauses
 
-   Includes participles inline in the text, as defined by Biber, as well as those in clauses set off by other punctuation.
+   Includes postnominal present participles modifying nouns, proper nouns, or pronouns (e.g., *those involving...*, *someone filling...*), both inline and set off by punctuation.
 
    * The financial crisis was the event causing this decline.
    * She was the Karen causing this decline.
    * He was the man slowly running down the street.
+   * Questionnaire studies outnumber those involving direct measurement.
+   * He handed the bag to someone filling the fridge.
 
+   Counterexamples:
+
+   * This illuminated the fact that policy makers were positioning new rules.
+   * Studies indicate the perception that they are consuming more calories.
+   * The central intuition, whether we are talking about formal or informal search, is clear.
+   * He was the man who was running down the street.
+   * The running man tripped.
 
 :f_29_that_subj:
    *that* relative clauses on subject position

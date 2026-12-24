@@ -525,6 +525,23 @@ class BiberMatcherator(Matcherator):
 
         return matches
 
+    def _filter_whiz_relatives(self, matches):
+        """Exclude finite/infinitival ``acl`` clauses and prenominal participles
+        from ``f_27_past_participle_whiz`` and ``f_28_present_participle_whiz``.
+
+        Each DependencyMatcher match is ``[noun, participle]``.
+
+        """
+
+        for feat in ("f_27_past_participle_whiz", "f_28_present_participle_whiz"):
+            excluded = {m[0] for m in matches[f"{feat}:has_aux_or_mark"]}
+            matches[feat] = [
+                m for m in matches[feat]
+                if m[0] < m[1] and m[1] not in excluded
+            ]
+
+        return matches
+
     def _compute_mean_word_length(self, doc):
 
         """Mean word length, excluding digits and URLs."""
@@ -554,6 +571,7 @@ class BiberMatcherator(Matcherator):
         matches = self._filter_that_verb_comp(doc, matches)
         matches = self._filter_that_adj_comp(matches)
         matches = self._filter_participles(matches)
+        matches = self._filter_whiz_relatives(matches)
         matches = self._filter_that_deletion(doc, matches)
         matches = self._filter_gerunds(doc, matches)
         matches = self._filter_other_nouns(matches)

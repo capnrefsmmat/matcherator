@@ -1770,11 +1770,20 @@
 
   "f_27_past_participle_whiz": {
     "description": "Past participial postnominal (reduced relative) clauses",
-    "comment": "Includes participles inline in the text, as defined by Biber, as well as those in clauses set off by other punctuation.",
+    "comment": "Includes postnominal past participles modifying nouns, proper nouns, or pronouns (e.g., *those required for...*), both inline and set off by punctuation, as well as progressive-passive reduced relatives (*an idea being advanced*).",
     "examples": [
       "The solution produced by this process is effective.",
       "Steve, considered here, is a serious man.",
-      "Sharon's knowledge of grammar, combined with years of experience diagramming sentences, helped her write a past participle."
+      "Sharon's knowledge of grammar, combined with years of experience diagramming sentences, helped her write a past participle.",
+      "New movement patterns, such as those required for sports, take practice.",
+      "Another transformative idea being advanced by Volvo is automatic braking."
+    ],
+    "counterexamples": [
+      "Research provided evidence that the ability might be critically affected.",
+      "The scheme classifies landscapes into ten zones, as shown in Fig. 1.",
+      "There is still a task to be performed.",
+      "The solution that was produced by this process is effective.",
+      "The produced solution worked well."
     ],
     "subrules": {
       "dependency": {
@@ -1782,7 +1791,7 @@
         "rules": [[
           {
             "RIGHT_ID": "noun",
-            "RIGHT_ATTRS": {"POS": {"IN": ["PROPN", "NOUN"]}}
+            "RIGHT_ATTRS": {"POS": {"IN": ["PROPN", "NOUN", "PRON"]}}
           },
           {
             "LEFT_ID": "noun",
@@ -1791,17 +1800,58 @@
             "RIGHT_ATTRS": {"DEP": "acl", "TAG": "VBN"}
           }
         ]]
+      },
+      "has_aux_or_mark": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Past participial acl clauses with a finite/infinitival auxiliary or subordinating mark",
+        "rules": [
+          [
+            {
+              "RIGHT_ID": "vbn",
+              "RIGHT_ATTRS": {"DEP": "acl", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "vbn",
+              "REL_OP": ">",
+              "RIGHT_ID": "aux",
+              "RIGHT_ATTRS": {"DEP": {"IN": ["aux", "auxpass"]},
+                              "LOWER": {"NOT_IN": ["being"]}}
+            }
+          ],
+          [
+            {
+              "RIGHT_ID": "vbn",
+              "RIGHT_ATTRS": {"DEP": "acl", "TAG": "VBN"}
+            },
+            {
+              "LEFT_ID": "vbn",
+              "REL_OP": ">",
+              "RIGHT_ID": "mark",
+              "RIGHT_ATTRS": {"DEP": "mark"}
+            }
+          ]
+        ]
       }
     }
   },
 
   "f_28_present_participle_whiz": {
     "description": "Present participial postnominal (reduced relative) clauses",
-    "comment": "Includes participles inline in the text, as defined by Biber, as well as those in clauses set off by other punctuation.",
+    "comment": "Includes postnominal present participles modifying nouns, proper nouns, or pronouns (e.g., *those involving...*, *someone filling...*), both inline and set off by punctuation.",
     "examples": [
       "The financial crisis was the event causing this decline.",
       "She was the Karen causing this decline.",
-      "He was the man slowly running down the street."
+      "He was the man slowly running down the street.",
+      "Questionnaire studies outnumber those involving direct measurement.",
+      "He handed the bag to someone filling the fridge."
+    ],
+    "counterexamples": [
+      "This illuminated the fact that policy makers were positioning new rules.",
+      "Studies indicate the perception that they are consuming more calories.",
+      "The central intuition, whether we are talking about formal or informal search, is clear.",
+      "He was the man who was running down the street.",
+      "The running man tripped."
     ],
     "subrules": {
       "dependency": {
@@ -1809,13 +1859,30 @@
         "rules": [[
           {
             "RIGHT_ID": "noun",
-            "RIGHT_ATTRS": {"POS": {"IN": ["PROPN", "NOUN"]}}
+            "RIGHT_ATTRS": {"POS": {"IN": ["PROPN", "NOUN", "PRON"]}}
           },
           {
             "LEFT_ID": "noun",
             "REL_OP": ">",
-            "RIGHT_ID": "past_participle",
+            "RIGHT_ID": "present_participle",
             "RIGHT_ATTRS": {"DEP": "acl", "TAG": "VBG"}
+          }
+        ]]
+      },
+      "has_aux_or_mark": {
+        "type": "DependencyMatcher",
+        "derived": true,
+        "description": "Present participial acl clauses with an auxiliary or subordinating mark",
+        "rules": [[
+          {
+            "RIGHT_ID": "vbg",
+            "RIGHT_ATTRS": {"DEP": "acl", "TAG": "VBG"}
+          },
+          {
+            "LEFT_ID": "vbg",
+            "REL_OP": ">",
+            "RIGHT_ID": "aux_or_mark",
+            "RIGHT_ATTRS": {"DEP": {"IN": ["aux", "auxpass", "mark"]}}
           }
         ]]
       }
